@@ -102,8 +102,14 @@ def dataset_identity(config):
     if config.ct_engineering_check:
         return None
     from datasets.kitti_v41 import build_v41_kitti_manifest, kitti_input_metadata_identity
-    return dict(dataset_manifest=build_v41_kitti_manifest(),
+    data = dict(dataset_manifest=build_v41_kitti_manifest(),
                 input_metadata=kitti_input_metadata_identity(config.path))
+    if config.get('v41_k0_odometry'):
+        from datasets.kitti_mf import KITTIMFDataset
+        from datasets.kitti_odometry import KittiOdometry
+        root = KITTIMFDataset._resolve_data_root(config.path)
+        data['k0_oxts_sha256'] = KittiOdometry(root, config.v41_oxts_path).identity()
+    return data
 
 
 def resume_payload(config, *, completed_epoch, complete, rows, steps, sampler=None, run_id=None, auxiliary=None):
@@ -271,6 +277,22 @@ def _support_center_packet(output):
                 center_vote_valid=output.candidates.raw_valid[:, 3])
 
 
+def _k0_packet(output):
+    audit = getattr(getattr(output, 'local_vote', None), 'k0_audit', None)
+    return {'k0_' + key: value for key, value in audit.items()} if audit is not None else {}
+
+
+def _k0_record(arrays, index):
+    if 'k0_native' not in arrays:
+        return {}
+    opportunity = bool(arrays['k0_opportunity'][index])
+    return dict(k0_odometry=dict(native=int(arrays['k0_native'][index]), opportunity=opportunity,
+        switched=bool(arrays['k0_switched'][index]),
+        alternative=int(arrays['k0_alternative'][index]) if opportunity else None,
+        native_distance_m=float(arrays['k0_native_distance'][index]) if opportunity else None,
+        alternative_distance_m=float(arrays['k0_alternative_distance'][index]) if opportunity else None))
+
+
 def _support_center_record(arrays, index):
     if 'center_branch' not in arrays:
         return {}
@@ -333,6 +355,7 @@ class TrackingEvaluation:
             fine=decoder.q0_box, anchors=batch['anchor_box'])
         packet.update((k, v) for k, v in batch.items() if k.startswith('diagnostic_') and torch.is_tensor(v))
         packet.update(_support_center_packet(output))
+        packet.update(_k0_packet(output))
         lateral = getattr(decoder, 'lateral', None)
         if lateral is not None:
             packet.update(original_q0=lateral.base_box,
@@ -419,6 +442,7 @@ class TrackingEvaluation:
             diagnostic = {name: value[index].item() if np.ndim(value[index]) == 0
                           else value[index].tolist() for name, value in diagnostics.items()}
             diagnostic.update(_support_center_record(arrays, index))
+            diagnostic.update(_k0_record(arrays, index))
             diagnostic['coarse_geometry'] = (_box_diagnostics(coarse[index], targets[index],
                 sizes[index], target_sizes[index]) if coarse is not None else None)
             # 全序列无点时 coarse 清零只是占位，不能作为真实预测参与精修统计。
@@ -715,6 +739,7 @@ class CompactTrackingEvaluation:
             selected=output.selected_index)
         if self._row_sink is not None:
             packet.update(_support_center_packet(output))
+            packet.update(_k0_packet(output))
         arrays = tensors_to_numpy(packet, optimized=self.optimized)
         for index, raw in enumerate(raw_rows):
             request, key = raw['request'], raw['tracklet_key']
@@ -767,7 +792,7 @@ class CompactTrackingEvaluation:
                 initialization=False, timestamp=now, selected_source=source, selected_index=selected,
                 raw_frame_id=frame.get('raw_frame_id', frame.get('frame_id')),
                 track_id=frame.get('meta', {}).get('track_id'), scene_id=str(frame.get('scene_id', 'unknown')),
-                **_support_center_record(arrays, index)))
+                **_support_center_record(arrays, index), **_k0_record(arrays, index)))
             if request.ends_window:
                 if state['lost'] is not None:
                     self._finish_episode(state, recovered=False, now=now)

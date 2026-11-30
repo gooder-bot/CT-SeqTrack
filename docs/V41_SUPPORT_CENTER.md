@@ -2,6 +2,25 @@
 
 KITTI Car 的跟踪器在 q0 做完原有解码后，利用已采到的当前点校正位置，再交给 B3 选框和写入。第四槽仍提供独立的局部投票框。正式比较使用 11 月 27 日四候选训练的同轮结果，新增一组 scratch 训练。[单组配置](../cfgs/ct_seqtrack/41_support_center_kitti.yaml)
 
+## K0 冷启动与自车里程计
+
+下一轮有独立的 [K0＋OXTS 配置](../cfgs/ct_seqtrack/41_support_center_k0_odometry_kitti.yaml)，继承六点约束、Support-Center 和既有训练配方。在下方正式训练命令中替换 `--cfg`，为 `--log_dir` 指定新的运行目录，沿用同一套历史与回放文件。也可以在原 Support-Center 命令上加 `--v41_k0_odometry`；成对关闭用 `--no-v41_k0_odometry`。训练主流、整轨辅助流和 dev/test 均经同一选框步骤。
+
+四槽选完后，首框模板和当前模板都不足三个点、且首框之后从未有过可信写入时，才检查原选 q0 或局部票的支持。支持来自当前采样、原始 ID 去重、预测前景概率 ≥0.5 且位于最终候选框内的点。支持恰为零时，优先取去重后仍有效的 B1 槽，否则取有效的 trusted propagation 槽。两个传播槽都不可用时保持原选。
+
+把上一次 accepted 中心当作世界系中的静止点，由前后两次物理扫描的 OXTS 位姿和 `Tr_imu_velo` 投影到当前 Velodyne，再减去本次解码的 anchor。比较传播框和原选框到该参照的水平距离，严格更近才改选，平手保持原选。传播框成为当前输出并进入后续历史与搜索；这次传播的可信写入资格为假。GPS/IMU 是本配置额外使用的传感器。逐帧 JSON 的 `k0_odometry` 记录原选槽、是否有机会、是否改选，以及有机会时的传播槽和两个距离（米）。[选框](../models/ct_v41/local_vote.py) · [位姿转换](../datasets/kitti_odometry.py)
+
+默认从 KITTI 的 `training/oxts/0000.txt` 至 `0020.txt` 读位姿。另存时，`--v41_oxts_path` 可指向含这些文本的目录或官方 `data_tracking_oxts.zip`。正式运行将各场景 OXTS 内容的 SHA-256 写入 manifest 和 checkpoint，恢复时按内容核对。关闭 K0 的对照沿用原有输入。[KITTI Tracking 数据](https://www.cvlibs.net/datasets/kitti/eval_tracking.php)
+
+冻结权重的复核入口可分别运行 E58、E59。下例使用默认 OXTS 目录；若归档 CSV 在另一位置，可替换 `--reference_frames`。该参数逐一比对 6,304 个预测步的原选槽、最终槽、写入、触发及机会帧的两项距离。省略该参数仍会核对总体 S/P、严重漂移数和改选的物理扫描。
+
+```bash
+python tools/check_v41_foreground_containment.py --epoch 58 --devices 0 --v41_k0_odometry --reference_frames artifacts/ct_checks/20261130_k_cold_search_followup/ego_e58.csv
+python tools/check_v41_foreground_containment.py --epoch 59 --devices 0 --v41_k0_odometry --reference_frames artifacts/ct_checks/20261130_k_cold_search_followup/ego_e59.csv
+```
+
+此前冻结权重的实验原型在两个 Test 轮次均仅改选 0019/63 的 554–557 帧。E58 的 >10 m 帧由 141 降至 25，E59 由 344 降至 203。训练场景 87 条自然冷首框的同类对照中，原生、K0、K0＋里程计分别有 15、766、359 个 >10 m 帧。该配置保留为独立实验臂，其新训练结果需另行测量。[研究台账](../artifacts/ct_checks/20261130_k_cold_search_followup/REPORT.md)
+
 ## Decoder 前的六点前景包容约束
 
 当前 Support-Center 配方默认启用 `v41_foreground_containment: true`。训练主路、整轨辅助流和在线评估都在 B0 输出之后、Decoder 查询之前使用同一条规则。其他 V41 配方可以显式开启。新训练做关闭对照时，在 YAML 中设为 `false`，或给 `main.py` 添加 `--no-v41_foreground_containment`。正式 checkpoint 评估及续训使用与保存时相同的开关；下方复核入口支持在同一份历史 E58 权重上切换。

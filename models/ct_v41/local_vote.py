@@ -37,6 +37,28 @@ class LocalVoteOutput:
     relative_gain: Optional[Tensor] = None
     shape_logits: Optional[Tensor] = None
     shape_members: Optional[Tensor] = None
+    k0_audit: Optional[dict] = None
+
+
+@torch.no_grad()
+def select_k0_odometry(native, candidates, counts, local, batch):
+    """Compare the native observation and the first available propagation at the same pre-state."""
+    cold, reference = batch['k0_cold'], batch['k0_static_xy']
+    if (cold.dtype != torch.bool or cold.shape != native.shape
+            or reference.dtype != torch.float64 or reference.shape != (len(native), 2)):
+        raise ValueError('K0 requires a bool cold flag [B] and an FP64 static reference [B,2]')
+    row = torch.arange(len(native), device=native.device)
+    alternative = torch.where(candidates.valid[:, 1], 1, 2)
+    opportunity = (cold & ~local.template_ready & ((native == 0) | (native == 3))
+                   & (counts[row, native] == 0) & candidates.valid[row, alternative])
+    xy = candidates.boxes[..., :2]
+    native_distance = torch.linalg.vector_norm(xy[row, native].double() - reference, dim=-1)
+    alternative_distance = torch.linalg.vector_norm(xy[row, alternative].double() - reference, dim=-1)
+    switched = opportunity & (alternative_distance < native_distance)
+    local.k0_audit = dict(native=native, alternative=alternative, opportunity=opportunity,
+                          switched=switched, native_distance=native_distance,
+                          alternative_distance=alternative_distance)
+    return torch.where(switched, alternative, native)
 
 
 class LocalVoteHead(PointVoteGeometry):

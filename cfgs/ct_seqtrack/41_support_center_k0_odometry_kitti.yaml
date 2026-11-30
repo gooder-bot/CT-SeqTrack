@@ -1,0 +1,4 @@
+_base_: 41_support_center_kitti.yaml
+experiment_name: ct41_support_center_k0_odometry_kitti_car_scratch_seed42
+tag: v41_support_center_k0_odometry
+v41_k0_odometry: true

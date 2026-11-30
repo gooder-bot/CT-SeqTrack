@@ -13,6 +13,7 @@ from pyquaternion import Quaternion
 from datasets.cache import DEFAULT_POINTCLOUD_CACHE_BYTES, process_pointcloud_cache
 from datasets.data_classes import Box, PointCloud
 from datasets.kitti_mf import KITTIMFDataset
+from datasets.kitti_odometry import KittiOdometry
 
 
 GEOMETRY = 'open3dsot_velodyne_v1'
@@ -180,7 +181,8 @@ class KITTIV41Dataset(KITTIMFDataset):
     """只覆盖新协议和文献几何；原 KITTI adapter 与旧四角色合同不变。"""
 
     def __init__(self, path, split, category_name='Car', version='kitti_tracking', *,
-                 protocol_manifest=None, usage=None, train_preload_offset=10., **kwargs):
+                 protocol_manifest=None, usage=None, train_preload_offset=10.,
+                 k0_odometry=False, oxts_path=None, **kwargs):
         role = _role(usage or split)
         source_role = 'train' if role == 'auxiliary' else role
         if category_name != 'Car' or version != 'kitti_tracking':
@@ -194,6 +196,8 @@ class KITTIV41Dataset(KITTIMFDataset):
         self.v41_train_preload_offset = 10.
         self.input_metadata_identity = kitti_input_metadata_identity(path)
         self.input_metadata_sha256 = self.input_metadata_identity['content_sha256']
+        self.odometry = KittiOdometry(self._resolve_data_root(path), oxts_path) if k0_odometry else None
+        self._imu_to_velodyne = {}
         for name in ('ct_scene_manifest', 'ct_scene_names', 'ct_scene_role', 'scene_ids',
                      'protocol_role', 'preloading', 'preload_offset', 'allow_missing_pointcloud'):
             kwargs.pop(name, None)
@@ -231,6 +235,10 @@ class KITTIV41Dataset(KITTIMFDataset):
         if scene_id not in self.calibs:
             path = self.KITTI_calib / f'{scene_id}.txt'
             data = self._read_calib_file(path)
+            if self.odometry is not None:
+                if 'Tr_imu_velo' not in data:
+                    raise ValueError(f'K0 requires Tr_imu_velo in {path}')
+                self._imu_to_velodyne[scene_id] = data['Tr_imu_velo']
             matrix = next((data[k] for k in ('Tr_velo_cam', 'Tr_velo_to_cam') if k in data), None)
             if matrix is None or np.asarray(matrix).shape != (3, 4):
                 raise ValueError(f'{path} requires a finite 3x4 Tr_velo_cam')
@@ -258,7 +266,7 @@ class KITTIV41Dataset(KITTIMFDataset):
         orientation = (Quaternion(axis=[0, 0, -1], radians=float(anno['rotation_y']))
                        * Quaternion(axis=[0, 0, -1], degrees=90))
         box = Box(center, size, orientation, name=str(anno['type']))
-        return dict(**{'3d_bbox': box}, meta=dict(anno), frame_id=frame_id,
+        frame = dict(**{'3d_bbox': box}, meta=dict(anno), frame_id=frame_id,
                     timestamp=frame_id * .1, scene_id=scene_id, sequence_id=scene_id,
                     raw_frame_id=frame_id, raw_frame_token=f'{scene_id}/{frame_id:06d}',
                     coordinate_mode='sensor_relative', sensor_to_sequence_world=None,
@@ -268,6 +276,9 @@ class KITTIV41Dataset(KITTIMFDataset):
                     v41_data_role=self.v41_data_role, kitti_geometry=GEOMETRY,
                     pointcloud_missing=(scene_id, frame_id) in KNOWN_MISSING
                     and not (self.KITTI_velo / scene_id / f'{frame_id:06d}.bin').is_file())
+        if self.odometry is not None:
+            frame['k0_world_from_velodyne'] = self.odometry.pose(scene_id, frame_id, self._imu_to_velodyne[scene_id])
+        return frame
 
     def _train_view(self, frame, ref, cloud=None):
         return _train_view(frame, ref, self.input_metadata_sha256, cloud)
@@ -323,6 +334,7 @@ def get_v41_raw_dataset(config, role):
     return KITTIV41Dataset(get('path'), 'train' if usage == 'auxiliary' else usage,
         category_name=get('category_name', 'Car'), version=get('version', 'kitti_tracking'),
         usage=usage, hist_num=3, coordinate_mode='sensor_relative',
+        k0_odometry=get('v41_k0_odometry', False), oxts_path=get('v41_oxts_path'),
         train_preload_offset=get('v41_train_preload_offset', 10.),
         ct_pointcloud_cache_bytes=get('ct_pointcloud_cache_bytes', DEFAULT_POINTCLOUD_CACHE_BYTES),
         ct_frame_stride=get('ct_frame_stride', 1),

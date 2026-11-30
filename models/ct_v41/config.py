@@ -74,7 +74,7 @@ DEFAULTS = dict(SHARED_DEFAULTS, **V35_DEFAULTS,
     v41_patrol_seconds=1., v41_weak_patrol_seconds=.2,
     v41_history_training='legacy', v41_history_bank=None, v41_fixed_replay_bank=None,
     v41_local_vote=False, v41_local_prefix_bank=None, v41_support_center=False,
-    v41_foreground_containment=False,
+    v41_foreground_containment=False, v41_k0_odometry=False, v41_oxts_path=None,
     v41_activation_policy='active_from_epoch1_v1',
     v41_gain_margin=0., v41_trust_threshold=.5, v41_min_support=3,
     v41_duplicate_xyz_tolerance=1e-4, v41_duplicate_yaw_tolerance=1e-5,
@@ -174,6 +174,9 @@ def recipe_identity(config):
             eval_shape_matching='paired_local_and_rival_v1')
     if config.get('v41_foreground_containment', config.get('v41_support_center', False)):
         identity['decoder_seed'] = 'foreground_containment_6pt_v1'
+    if config.get('v41_k0_odometry'):
+        identity['implementation_id'] += '_k0_odometry'
+        identity['cold_selection'] = 'zero_support_kitti_oxts_static_world_xy_v1'
     return identity
 
 
@@ -243,6 +246,12 @@ def normalize_config(config=None):
         raise ValueError('v41_support_center must be bool and requires the four-slot local vote recipe')
     if type(cfg.v41_foreground_containment) is not bool:
         raise ValueError('v41_foreground_containment must be bool')
+    if type(cfg.v41_k0_odometry) is not bool or (cfg.v41_k0_odometry and not cfg.v41_local_vote):
+        raise ValueError('v41_k0_odometry must be bool and requires the four-slot KITTI local vote recipe')
+    if cfg.v41_oxts_path is not None:
+        if not isinstance(cfg.v41_oxts_path, (str, Path)) or not str(cfg.v41_oxts_path).strip():
+            raise ValueError('v41_oxts_path requires a directory or ZIP path')
+        cfg.v41_oxts_path = str(cfg.v41_oxts_path)
     if cfg.v41_local_vote:
         if (cfg.v41_joint_search or cfg.v41_q0_lateral or cfg.v41_q0_lateral_replay
                 or cfg.v41_fixed_replay_bank is not None
@@ -470,6 +479,9 @@ def config_identity(config):
     payload.pop('v41_history_bank')
     payload.pop('v41_fixed_replay_bank')
     payload.pop('v41_local_prefix_bank')
+    payload.pop('v41_oxts_path')
+    if not cfg.v41_k0_odometry:
+        payload.pop('v41_k0_odometry')
     if not cfg.v41_local_vote:
         payload.pop('v41_local_vote')
     if not cfg.v41_support_center:

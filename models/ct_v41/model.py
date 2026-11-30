@@ -55,7 +55,8 @@ def build_candidates(decoder, observation, batch, prior, *, enable_b1=True, reco
         decoder.q0_quality_logits, measurement)
 
 
-def select_candidates(candidates, verification, observation, batch, *, apply_policy=True, joint=None, local_vote=None):
+def select_candidates(candidates, verification, observation, batch, *, apply_policy=True,
+                      joint=None, local_vote=None, k0_odometry=False):
     """零 margin，精确同分 q0→R→prior→fallback；传播永不获得可信资格。"""
     valid = candidates.valid
     b, device = len(valid), valid.device
@@ -63,6 +64,8 @@ def select_candidates(candidates, verification, observation, batch, *, apply_pol
     legacy = candidates.q0_quality_logits.sigmoid()
     if not bool(torch.isfinite(candidates.boxes).all()) or not bool(torch.isfinite(legacy).all()):
         raise FloatingPointError('nonfinite v41 candidate or legacy q0 quality')
+    if k0_odometry and (not apply_policy or joint is not None or local_vote is None):
+        raise ValueError('K0 requires the four-slot local vote selection')
     if apply_policy:
         if verification is None:
             raise ValueError('v41 Full requires the independent verifier')
@@ -77,7 +80,6 @@ def select_candidates(candidates, verification, observation, batch, *, apply_pol
                                     device=device, dtype=torch.long)
             ordered = utility.masked_fill(~valid, -torch.inf)[:, priority]
             selected = priority[ordered.argmax(-1)]
-        selected_utility = utility[row, selected]
         candidate_trust = torch.where(candidates.measurement_candidate,
             verification.logits[..., 2].sigmoid(), 0.)
     else:
@@ -87,14 +89,17 @@ def select_candidates(candidates, verification, observation, batch, *, apply_pol
             torch.full((b,), 2, device=device, dtype=torch.long))
         selected = torch.where(candidates.raw_valid[:, 0], torch.zeros(b, device=device, dtype=torch.long),
                                propagation)
-        selected_utility = legacy.new_zeros(b)
         candidate_trust = legacy.new_zeros(b, 4)
         candidate_trust[:, 0] = torch.where(candidates.raw_valid[:, 0], legacy, 0.)
+    support = final_candidate_support(observation, batch, candidates.boxes) if joint is None else None
+    if k0_odometry:
+        from .local_vote import select_k0_odometry
+        selected = select_k0_odometry(selected, candidates, support['count'], local_vote, batch)
+    selected_utility = utility[row, selected] if apply_policy else legacy.new_zeros(b)
     selected_real = (selected == 0) & candidates.raw_valid[:, 0]
     selected_measurement = candidates.measurement_candidate[row, selected]
     trusted_score = candidate_trust[row, selected]
     if joint is None:
-        support = final_candidate_support(observation, batch, candidates.boxes)
         selected_mask, count = support['mask'][row, selected], support['count'][row, selected]
         quality_ok = trusted_score >= .5
     else:
@@ -220,7 +225,8 @@ class JointTracker(nn.Module):
             features = self.local_vote_head.gate_features(local, candidates, verification, pool, prepared['box_size'])
             local.relative_gain = self.local_gate(features)
         decision, commit, quality, candidate_trust = select_candidates(
-            candidates, verification, observation, prepared, apply_policy=self.enable_b3, joint=joint, local_vote=local)
+            candidates, verification, observation, prepared, apply_policy=self.enable_b3, joint=joint,
+            local_vote=local, k0_odometry=self.config.v41_k0_odometry)
         return TrackOutput(decision.accepted_box, decision.selected_index, quality, prior, observation,
             decoder, candidates, verification, decision, commit,
             candidates.q0_quality_logits.sigmoid(), decision.output_utility,

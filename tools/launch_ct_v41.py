@@ -20,7 +20,8 @@ CT_OVERRIDE_KEYS = (
     'check_val_every_n_epoch', 'accelerator', 'console_mode',
     'progress_refresh_seconds', 'plain_log_interval_seconds', 'log_every_n_steps',
     'diagnostics_level', 'full_diagnostic_epochs', 'tensorboard',
-    'v41_memory_logging', 'v41_foreground_containment', 'eval_split', 'checkpoint_every_n_epochs',
+    'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry', 'v41_oxts_path',
+    'eval_split', 'checkpoint_every_n_epochs',
     'report_checkpoint', 'report_last_k')
 
 
@@ -123,6 +124,7 @@ def parse_args(argv=None):
     parser.add_argument('--gpu', type=int, help='override one chosen arm; default Full=0 / SeqTrack=1')
     parser.add_argument('--cfg', default=DEFAULT_CT_CONFIG, help='CT YAML; baseline keeps its existing config')
     parser.add_argument('--path')
+    parser.add_argument('--v41_oxts_path', help='KITTI training/oxts directory or official OXTS ZIP')
     parser.add_argument('--tag', help='CT run tag; omitted values come from YAML')
     for key in ('batch_size', 'epoch', 'workers', 'seed', 'lr_decay_step', 'lr_warmup_steps',
                 'ct_pointcloud_cache_bytes', 'check_val_every_n_epoch', 'log_every_n_steps',
@@ -139,7 +141,7 @@ def parse_args(argv=None):
     parser.add_argument('--diagnostics_level', choices=('summary', 'full'))
     parser.add_argument('--eval_split', choices=('dev', 'test'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
-    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment'):
+    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--ct-root', default='/home/lishengjie/study/lcyu/CT-SeqTrack')
     parser.add_argument('--seqtrack-root', default='/home/lishengjie/study/lcyu/seqtrack')

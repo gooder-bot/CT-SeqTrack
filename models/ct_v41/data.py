@@ -1158,6 +1158,14 @@ class BatchBuilder:
                 if state.local_vote_template is not None:
                     template = state.local_vote_template
             result['local_template_xyz'], result['local_template_valid'] = template
+            if self.config.v41_k0_odometry:
+                from datasets.kitti_odometry import static_reference_xy
+                # Both masks are packed. A third valid point makes a template usable.
+                cold = (not row['local_template'][1][2] and not template[1][2]
+                        and state.last_supported_time == state.initialization_time)
+                result['k0_cold'] = np.bool_(cold)
+                result['k0_static_xy'] = (static_reference_xy(frames[r.frame - 1], current, anchor)
+                                          if cold else np.zeros(2, dtype=np.float64))
         else:
             recovery_seed = state.trusted[-1][0].copy()
             recovery_seed_elapsed = (min(now - state.trusted[-1][1],

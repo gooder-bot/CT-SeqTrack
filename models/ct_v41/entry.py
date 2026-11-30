@@ -27,7 +27,8 @@ def parse_config(argv=None):
                                      allow_abbrev=False)
     parser.add_argument('--cfg', required=True)
     for key in ('path', 'tag', 'log_dir', 'checkpoint', 'init_checkpoint', 'dynamics_time_manifest',
-                'v41_q0_replay_manifest', 'v41_history_bank', 'v41_fixed_replay_bank', 'v41_local_prefix_bank'):
+                'v41_q0_replay_manifest', 'v41_history_bank', 'v41_fixed_replay_bank', 'v41_local_prefix_bank',
+                'v41_oxts_path'):
         parser.add_argument('--' + key)
     for key in TIME_MANIFEST_KEYS[1:]:
         parser.add_argument('--' + key, help='engineering-only manifest for its dataset role')
@@ -47,7 +48,7 @@ def parse_config(argv=None):
     parser.add_argument('--full_diagnostic_epochs', nargs='*', type=int)
     parser.add_argument('--eval_split', choices=('test', 'dev'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
-    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment'):
+    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--devices', type=int, help='single physical GPU ID; trainer_devices remains 1')
     parser.add_argument('--accelerator', choices=('auto', 'cpu', 'gpu'))
@@ -342,12 +343,13 @@ def _run(config, *, loaders=None, command_line=None):
         manifest['actual_recipe']['v41_support_center'] = True
     if config.v41_foreground_containment:
         manifest['actual_recipe']['v41_foreground_containment'] = True
+    if config.v41_k0_odometry:
+        manifest['actual_recipe']['v41_k0_odometry'] = True
     if config.v41_local_vote or config.v41_q0_lateral_replay:
         manifest['q0_replay_manifest_sha256'] = replay_hash
     if config.dataset == 'kitti_mf' and not config.ct_engineering_check:
-        from datasets.kitti_v41 import build_v41_kitti_manifest, kitti_input_metadata_identity
-        manifest['dataset_manifest'] = build_v41_kitti_manifest()
-        manifest['input_metadata'] = kitti_input_metadata_identity(config.path)
+        from .runtime import dataset_identity
+        manifest.update(dataset_identity(config))
     from .config import recipe_identity
     manifest['training_execution_recipe'] = recipe_identity(config)
     manifest['policy_activation'] = 'active_from_epoch1'
@@ -371,7 +373,7 @@ def _run(config, *, loaders=None, command_line=None):
     if existing_manifest and existing_manifest.get('local_prefix_sha256') != prefix_hash:
         raise ValueError('uniform causal prefix bank differs from the original run')
     if existing_manifest and any(existing_manifest.get(key) != manifest.get(key)
-                                 for key in ('dataset_manifest', 'input_metadata')):
+                                 for key in ('dataset_manifest', 'input_metadata', 'k0_oxts_sha256')):
         raise ValueError('v41 resume dataset identity differs')
     if preserve_metadata:
         write_resume_event(config, root, manifest)
