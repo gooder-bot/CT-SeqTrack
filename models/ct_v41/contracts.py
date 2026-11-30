@@ -55,6 +55,8 @@ class DecoderOutput:
     q0_context: Optional[Tensor] = None        # [B,64] 当前车实例上下文
     lateral: Optional['LateralEstimate'] = None
     support_center: Optional['SupportCenterEstimate'] = None
+    containment_offset: Optional[Tensor] = None  # [B,3] Decoder 粗框平移，公开轴，米
+    containment_count: Optional[Tensor] = None   # [B] 当前帧参与包容计算的唯一点数
 
 
 @dataclass

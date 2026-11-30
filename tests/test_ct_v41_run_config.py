@@ -67,6 +67,25 @@ def test_recovery_execution_record_distinguishes_training_and_inference():
         assert (recovery['training_enabled'], recovery['inference_enabled']) == (train_r, infer_r)
 
 
+def test_foreground_containment_defaults_and_cli_identity():
+    from models.ct_v41.entry import parse_config
+    from tools.launch_ct_v41 import parse_args, _ct_arguments
+    directory = Path(__file__).resolve().parents[1] / 'cfgs' / 'ct_seqtrack'
+    args = ['--cfg', str(directory / '41_support_center_kitti.yaml')]
+    enabled = parse_config(args)
+    disabled = parse_config([*args, '--no-v41_foreground_containment'])
+    assert enabled.v41_foreground_containment and not disabled.v41_foreground_containment
+    assert normalize_config(dict(v41_support_center=True, v41_local_vote=True,
+                                 v41_history_training='window_1448')).v41_foreground_containment
+    assert not load_config(directory / '41_uniform_local_vote_kitti.yaml').v41_foreground_containment
+    assert recipe_identity(enabled)['decoder_seed'] == 'foreground_containment_6pt_v1'
+    assert 'decoder_seed' not in recipe_identity(disabled)
+    assert config_identity(enabled) != config_identity(disabled)
+    assert '--no-v41_foreground_containment' in _ct_arguments(parse_args([*args, '--no-v41_foreground_containment']))
+    with pytest.raises(ValueError, match='v41_foreground_containment'):
+        normalize_config(dict(enabled, v41_foreground_containment='false'))
+
+
 def test_support_center_has_one_four_slot_recipe_with_the_november_27_schedule():
     directory = Path(__file__).resolve().parents[1] / 'cfgs' / 'ct_seqtrack'
     cfg = load_config(directory / '41_support_center_kitti.yaml')

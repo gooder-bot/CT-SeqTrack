@@ -350,6 +350,8 @@ class TrackingEvaluation:
                 (observation, 'history_support', (len(raw_rows), 3, 3)),
                 (observation, 'current_support', (len(raw_rows), 3)),
                 (decoder, 'query_context_norm', (len(raw_rows),)),
+                (decoder, 'containment_offset', (len(raw_rows), 3)),
+                (decoder, 'containment_count', (len(raw_rows),)),
                 *((decoder, field, (len(raw_rows), 8)) for field in
                   ('local_neighbor_count', 'local_selected_count', 'local_mean_support', 'local_delta_norm'))):
             value = getattr(owner, field, None)
@@ -364,7 +366,7 @@ class TrackingEvaluation:
         coarse = arrays.get('coarse')
         coarse_valid = arrays.get('coarse_valid', np.full(len(raw_rows), coarse is not None))
         diagnostics = {k: v for k, v in arrays.items() if k.startswith('diagnostic_')}
-        for key in ('history_support', 'current_support', 'query_context_norm', 'local_neighbor_count',
+        for key in ('history_support', 'current_support', 'query_context_norm', 'containment_offset', 'local_neighbor_count',
                     'local_selected_count', 'local_mean_support', 'local_delta_norm'):
             if 'diagnostic_' + key in diagnostics and not np.isfinite(diagnostics['diagnostic_' + key]).all():
                 raise ValueError('invalid v41 passive diagnostic: ' + key)

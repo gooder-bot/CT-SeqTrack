@@ -35,7 +35,7 @@ def model(args, arm):
     checkpoint = args.run / 'formal_checkpoints/epoch=042.ckpt'
     settings = yaml.safe_load((args.run / 'resolved_config.yaml').read_text())
     settings.update(path=str(args.data), devices=0, test=True, checkpoint=str(checkpoint),
-                    eval_split='test', eval_checkpoint_epoch=42, log_dir=None)
+                    eval_split='test', eval_checkpoint_epoch=42, log_dir=None, v41_foreground_containment=False)
     if arm == 'switch':
         settings['v41_support_center'] = True
     cfg = normalize_config(settings)

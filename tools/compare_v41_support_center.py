@@ -100,7 +100,7 @@ def training_evidence(baseline_root, baseline, trial_root, trial):
     for key in ('dataset_manifest', 'history_bank_sha256', 'q0_replay_manifest_sha256', 'local_prefix_sha256'):
         require(baseline[key] == trial[key], f'incompatible input: {key}')
     for key, value in baseline['actual_recipe'].items():
-        if key != 'v41_support_center':
+        if key not in ('v41_support_center', 'v41_foreground_containment'):
             require(trial['actual_recipe'].get(key) == value, f'incompatible training recipe: {key}')
     first_plan, first_total = budget(baseline_root, baseline)
     second_plan, second_total = budget(trial_root, trial)
@@ -123,6 +123,8 @@ def compare(baseline_root, trial_root):
         require(previous is None or physical == previous, 'frame inventory changed across fixed epochs')
         previous = physical
     return dict(baseline_run_id=baseline['run_id'], trial_run_id=trial['run_id'], matched_training=training,
+                baseline_decoder_seed=baseline['training_execution_recipe'].get('decoder_seed', 'original_b0'),
+                trial_decoder_seed=trial['training_execution_recipe'].get('decoder_seed', 'original_b0'),
                 definitions=dict(delta='trial minus baseline; S/P in percentage points',
                     denominator='S/P include each legal initialization; over10m counts predictions only',
                     max_track='largest sum of paired per-frame trial minus baseline Success; ties by scene/track',

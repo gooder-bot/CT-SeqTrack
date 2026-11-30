@@ -1,11 +1,12 @@
 """v41 Full 恢复链；工程消融仍保留 B0/B1/M 接口。"""
 import hashlib
+from dataclasses import replace
 import torch
 from torch import nn
 
 from .input import online_batch, loss_batch
 from .input_checks import input_check_scope
-from .observation import B0Observation
+from .observation import B0Observation, foreground_containment_offset
 from .decoder import SharedHypothesisDecoder
 from .prior import PhysicalTimePrior, empty_prior
 from .attention import configure_attention_modules
@@ -229,8 +230,18 @@ class JointTracker(nn.Module):
     def _decode(self, prepared, prior, observation, pool, include_local_diagnostics):
         descriptor = (observation.history_descriptor if self.decoder.initial_context
                       and self.decoder.context_time_scale == self.observation.context_time_scale else None)
-        decoder = self.decoder(observation, prepared, prior, current_pool=pool, shared_descriptor=descriptor,
+        decoder_observation = observation
+        if self.config.v41_foreground_containment:
+            offset, count = foreground_containment_offset(observation, prepared)
+            coarse = observation.coarse_box
+            # 只把几何位移当常量；Decoder 到原 B0 中心及航向的梯度仍然连通。
+            seed = torch.cat((coarse[:, :3] + offset, coarse[:, 3:]), dim=-1)
+            decoder_observation = replace(observation, coarse_box=seed)
+        decoder = self.decoder(decoder_observation, prepared, prior, current_pool=pool, shared_descriptor=descriptor,
                                include_local_diagnostics=include_local_diagnostics)
+        if self.config.v41_foreground_containment and include_local_diagnostics:
+            decoder.containment_offset = offset
+            decoder.containment_count = count
         if self.q0_lateral is not None:
             estimate = self.q0_lateral(decoder, observation, pool, prepared['box_size'],
                                        apply=self.q0_epoch > self.config.v41_q0_lateral_warmup_epochs)

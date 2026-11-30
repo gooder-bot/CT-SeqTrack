@@ -66,6 +66,36 @@ def box_corners_xyz(boxes: Tensor, box_size: Tensor) -> Tensor:
     return boxes[..., None, :3] + rotated
 
 
+@torch.no_grad()
+def foreground_containment_offset(observation: ObservationFeatures, batch: Mapping[str, Tensor]) -> tuple[Tensor, Tensor]:
+    """用当前去重点的中间 80% 范围估计 Decoder 种子的平移，返回公开轴 XYZ 和支持点数。"""
+    box = observation.coarse_box
+    size = batch['box_size']
+    xyz = batch['points'][:, -1, :, :3]
+    body = rotate_xyz(xyz - box[:, None, :3], box[:, 3])
+    valid = batch['point_valid'][:, -1]  # online_batch 已按当前帧 raw ID 去重
+    nearby = (body.abs() <= .85 * size[:, None]).all(-1)
+    support = valid & nearby & (observation.foreground_probability[:, -1] >= .5)
+    count = support.sum(dim=1)
+    ordered = body.masked_fill(~support[..., None], torch.inf).sort(dim=1).values
+    last = (count - 1).clamp_min(0)
+    rows = torch.arange(len(box), device=box.device)
+    lower = ordered[rows, (.9 * last).round().long()] - .5 * size
+    upper = ordered[rows, (.1 * last).round().long()] + .5 * size
+    # 包住两侧分位点的中心位于 [lower, upper]；逐轴选离零最近的可行位置。
+    feasible = (count[:, None] >= 6) & (lower <= upper)
+    projection = torch.where(feasible, lower.clamp_min(0.) + upper.clamp_max(0.), 0.)
+    # 保留已验证的 E58 实验在限幅前的换轴顺序，避免长轨递推放大舍入差异。
+    world = rotate_xyz(projection, box[:, 3], to_world=True)
+    local = rotate_xyz(world, box[:, 3])
+    limit = size * size.new_tensor((.20, .20, .15))
+    local = torch.maximum(torch.minimum(local, limit), -limit)
+    n = count.to(box.dtype)
+    weight = n / (n + 6.)
+    delta = rotate_xyz(local, box[:, 3], to_world=True) * weight[:, None]
+    return delta, count
+
+
 def _conv_block(in_channels: int, out_channels: int) -> nn.Sequential:
     return nn.Sequential(nn.Conv1d(in_channels, out_channels, 1),
                          nn.BatchNorm1d(out_channels), nn.ReLU())

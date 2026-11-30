@@ -47,7 +47,7 @@ def parse_config(argv=None):
     parser.add_argument('--full_diagnostic_epochs', nargs='*', type=int)
     parser.add_argument('--eval_split', choices=('test', 'dev'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
-    for key in ('tensorboard', 'v41_memory_logging'):
+    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--devices', type=int, help='single physical GPU ID; trainer_devices remains 1')
     parser.add_argument('--accelerator', choices=('auto', 'cpu', 'gpu'))
@@ -340,6 +340,8 @@ def _run(config, *, loaders=None, command_line=None):
         manifest['local_prefix_sha256'] = prefix_hash
     if config.v41_support_center:
         manifest['actual_recipe']['v41_support_center'] = True
+    if config.v41_foreground_containment:
+        manifest['actual_recipe']['v41_foreground_containment'] = True
     if config.v41_local_vote or config.v41_q0_lateral_replay:
         manifest['q0_replay_manifest_sha256'] = replay_hash
     if config.dataset == 'kitti_mf' and not config.ct_engineering_check:

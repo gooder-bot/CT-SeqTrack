@@ -20,7 +20,7 @@ CT_OVERRIDE_KEYS = (
     'check_val_every_n_epoch', 'accelerator', 'console_mode',
     'progress_refresh_seconds', 'plain_log_interval_seconds', 'log_every_n_steps',
     'diagnostics_level', 'full_diagnostic_epochs', 'tensorboard',
-    'v41_memory_logging', 'eval_split', 'checkpoint_every_n_epochs',
+    'v41_memory_logging', 'v41_foreground_containment', 'eval_split', 'checkpoint_every_n_epochs',
     'report_checkpoint', 'report_last_k')
 
 
@@ -139,7 +139,7 @@ def parse_args(argv=None):
     parser.add_argument('--diagnostics_level', choices=('summary', 'full'))
     parser.add_argument('--eval_split', choices=('dev', 'test'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
-    for key in ('tensorboard', 'v41_memory_logging'):
+    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--ct-root', default='/home/lishengjie/study/lcyu/CT-SeqTrack')
     parser.add_argument('--seqtrack-root', default='/home/lishengjie/study/lcyu/seqtrack')

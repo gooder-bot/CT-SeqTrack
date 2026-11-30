@@ -2,6 +2,23 @@
 
 KITTI Car 的跟踪器在 q0 做完原有解码后，利用已采到的当前点校正位置，再交给 B3 选框和写入。第四槽仍提供独立的局部投票框。正式比较使用 11 月 27 日四候选训练的同轮结果，新增一组 scratch 训练。[单组配置](../cfgs/ct_seqtrack/41_support_center_kitti.yaml)
 
+## Decoder 前的六点前景包容约束
+
+当前 Support-Center 配方默认启用 `v41_foreground_containment: true`。训练主路、整轨辅助流和在线评估都在 B0 输出之后、Decoder 查询之前使用同一条规则。其他 V41 配方可以显式开启。新训练做关闭对照时，在 YAML 中设为 `false`，或给 `main.py` 添加 `--no-v41_foreground_containment`。正式 checkpoint 评估及续训使用与保存时相同的开关；下方复核入口支持在同一份历史 E58 权重上切换。
+
+当前帧先按原始点 ID 去重。取 B0 预测前景概率 ≥0.5、在粗框车体坐标三轴 ±0.85 倍首框 L/W/H 内的点。至少 6 个支持点时，按轴取 10% 和 90% 的舍入顺序统计量，选出包住这段回波所需的最小中心位移。已经包住回波、或单轴区间宽于车身的轴取零。位移按 L/W/H 的 0.20、0.20、0.15 限幅，再乘 `n/(n+6)`。原始航向及尺寸沿用 B0 与首框。计算只复用现有点、掩码和前景概率。[几何实现](../models/ct_v41/observation.py) · [前向接入](../models/ct_v41/model.py)
+
+Decoder 的当前八角点、B1 相对编码和局部取点位置一起跟随新中心。B0 直接损失、Support-Center 的粗框特征以及 B3 继续读取原始观测。训练时只把算出的几何位移视为常量，Decoder 到 B0 粗中心与航向的原有梯度保留。开启 full 评估记录时，预测行包含 `diagnostic_containment_count`（去重支持点数）和 `diagnostic_containment_offset`（锚点平移后公开坐标轴的 XYZ 位移，米）。
+
+**冻结 E58 的原生推理复核。** 下列入口从已核对 SHA-256 的原始 E58 只加载模型权重和拟合系数，使用本版正式 tracker、KITTI Test 的原始排程及递推提交，打印 S/P 和 >10 m 帧数。完整训练恢复与同源码正式评估继续走 `main.py --checkpoint`；历史原运行对应提交为 `f3184cf`。在具备项目 CUDA/FA2 环境及 KITTI 数据的机器上从项目根目录运行：
+
+```bash
+python tools/check_v41_foreground_containment.py --devices 0 --path /home/lishengjie/data/cxtrack/training
+python tools/check_v41_foreground_containment.py --devices 0 --path /home/lishengjie/data/cxtrack/training --no-v41_foreground_containment
+```
+
+工具默认定位 `output/20261128-v41-support-center-kitti-lr1e-4-step20-gamma01-gpu1-round2/formal_checkpoints/epoch=058.ckpt`，可用 `--checkpoint` 指向同一文件的其他位置。之前冻结原型的 A40 参照为开启 **72.4580 / 85.7044、141 帧**，关闭 **70.5884 / 83.3889、244 帧**。这些是探索性 Test 数据。本次正式接入的实测须以复核工具的实际输出为准。[六轮研究报告](../artifacts/ct_checks/20261130_containment_robustness/REPORT.md)
+
 ## 正式训练
 
 在服务器主项目拉取本版代码后，从下面的目录启动一组训练。示例使用物理 GPU 1，每轮评估 KITTI test。日志和权重写进 `output/` 下本次实验的目录。
@@ -44,7 +61,7 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 
 ## 固定结果比较
 
-将 `RUN` 设为新训练目录。在上述服务器源码目录执行下列命令。
+将 `RUN` 设为要比较的 Support‑Center 训练目录。结果中的 `baseline_decoder_seed` 和 `trial_decoder_seed` 记录两组使用的查询起点。新默认配方与 11/27 基线的差值包含 Support-Center 和前景包容约束两项变化；复现原单因素比较时，训练对照组传 `--no-v41_foreground_containment`。在上述服务器源码目录执行下列命令。
 
 ```bash
 /home/lishengjie/miniconda3/envs/ctseqtrack3d/bin/python tools/compare_v41_support_center.py \
