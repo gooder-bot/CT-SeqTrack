@@ -104,9 +104,10 @@ class TrainingDiagnostics:
                          if name.startswith('loss_') and torch.is_tensor(value) and value.ndim == 0}
         quality_valid = torch.ones(count, dtype=torch.bool, device=target.device)
         valid_counts = dict(main_quality=quality_valid.sum(),
-            coarse_and_main_endpoints=observation.sequence_valid.sum(),
-            history_box_frames=batch['history_valid'].sum(),
-            current_real_points=valid[:, -1].sum(), history_real_points=valid[:, :-1].sum(),
+            coarse_and_main_endpoints=observation.sequence_valid.sum())
+        if decoder.history_boxes is not None:
+            valid_counts['history_box_frames'] = batch['history_valid'].sum()
+        valid_counts.update(current_real_points=valid[:, -1].sum(), history_real_points=valid[:, :-1].sum(),
             current_observed_frames=valid[:, -1].any(-1).sum(),
             history_observed_frames=valid[:, :-1].any(-1).sum())
         if 'physical_valid' in batch:

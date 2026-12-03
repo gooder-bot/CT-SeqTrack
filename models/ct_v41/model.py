@@ -134,7 +134,8 @@ class JointTracker(nn.Module):
             coarse_condition=True, time_scale=self.config.time_scale,
             mini_soft_weight=self.config.v41_mini_soft_weight)
         self.decoder = SharedHypothesisDecoder(prior_dim=128, dropout=.2, query_context=True,
-            time_scale=self.config.time_scale, initial_context=True, local_observation=True)
+            time_scale=self.config.time_scale, initial_context=True, local_observation=True,
+            query_count=self.config.v41_decoder_query_count)
         # B0 先完成相同 decoder 初始化再移除 adapter，公共有效参数抽样不偏移。
         if not self.enable_b1:
             self.decoder.prior_adapter = None

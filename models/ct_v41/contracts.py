@@ -46,7 +46,7 @@ class ObservationFeatures:
 class DecoderOutput:
     q0_box: Tensor                  # [B,4] 世界轴最终框；无序列点时为 prior
     q0_quality_logits: Tensor       # [B] 原强 B1 quality，空序列仍监督
-    history_boxes: Tensor           # [B,3,4]
+    history_boxes: Optional[Tensor] # [B,3,4]，8-query 无历史预测
     query_context_norm: Optional[Tensor] = None  # [B] detached
     local_neighbor_count: Optional[Tensor] = None  # [B,8] detached
     local_selected_count: Optional[Tensor] = None  # [B,8] detached

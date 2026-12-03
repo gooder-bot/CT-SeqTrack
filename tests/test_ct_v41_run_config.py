@@ -67,6 +67,30 @@ def test_recovery_execution_record_distinguishes_training_and_inference():
         assert (recovery['training_enabled'], recovery['inference_enabled']) == (train_r, infer_r)
 
 
+def test_decoder_query_count_cli_and_checkpoint_identity():
+    from models.ct_v41.entry import parse_config
+    from models.ct_v41.identity import SCHEMA, runtime_schema
+    from models.ct_v41.runtime import validate_resume_payload
+    from tools.launch_ct_v41 import _ct_arguments, parse_args
+
+    args = ['--cfg', 'cfgs/ct_seqtrack/41_support_center_k0_mini_soft_weight_kitti.yaml']
+    default = parse_config(args)
+    compact = parse_config([*args, '--v41_decoder_query_count', '8'])
+    assert default.v41_decoder_query_count == 32
+    assert compact == dict(default, v41_decoder_query_count=8)
+    assert recipe_identity(compact) == dict(recipe_identity(default),
+        decoder_query_count=8, history_box_reconstruction=False)
+    assert '--v41_decoder_query_count 8' in _ct_arguments(parse_args([*args, '--v41_decoder_query_count', '8']))
+    for invalid in (16, True, 8.0, '8'):
+        with pytest.raises(ValueError, match='v41_decoder_query_count'):
+            normalize_config(dict(default, v41_decoder_query_count=invalid))
+    for saved, other in ((default, compact), (compact, default)):
+        payload = dict(schema=runtime_schema(saved), model_schema=SCHEMA, config_sha256=config_identity(saved))
+        for training in (False, True):
+            with pytest.raises(ValueError, match='model/config/arm/precision'):
+                validate_resume_payload(payload, other, training=training)
+
+
 def test_foreground_containment_defaults_and_cli_identity():
     from models.ct_v41.entry import parse_config
     from tools.launch_ct_v41 import parse_args, _ct_arguments

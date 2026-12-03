@@ -104,6 +104,15 @@ def _base_q0(decoder):
     return decoder.q0_box if lateral is None else lateral.base_box
 
 
+def _observation_box_tasks(batch, output):
+    """训练与逐端点诊断使用相同的框监督和权重。"""
+    target, valid = batch['target_box'], output.observation.sequence_valid
+    yield 'coarse', output.observation.coarse_box, target, valid, 2., 10.
+    yield 'main', _base_q0(output.decoder), target, valid, 2., 10.
+    if output.decoder.history_boxes is not None:
+        yield 'history', output.decoder.history_boxes, batch['history_target_boxes'], batch['history_valid'], .2, 1.
+
+
 def _current_history_mean(frame_loss, frame_valid):
     """current/history 各半；缺一组则另一组占满，空端点不进入分母。
 
@@ -183,7 +192,7 @@ def observation_loss_statistics(batch, output, *, q0_center_weighting='uniform')
     valid = B0Observation.measurement_mask(batch)
     target = batch['target_box'].detach()
     yaw_anchor = anchor_yaw(batch, target)
-    observation, decoder = output.observation, output.decoder
+    observation = output.observation
     result = {}
     q0_weights = _q0_axis_weights(batch['box_size'], q0_center_weighting)
 
@@ -193,10 +202,7 @@ def observation_loss_statistics(batch, output, *, q0_center_weighting='uniform')
         result[name] = dict(numerator=numerator, denominator=denominator,
                            batch_contribution=numerator / denominator.sum().clamp_min(1.))
 
-    for name, predicted, truth, exists, cw, aw in (
-            ('coarse', observation.coarse_box, target, observation.sequence_valid, 2., 10.),
-            ('main', _base_q0(decoder), target, observation.sequence_valid, 2., 10.),
-            ('history', decoder.history_boxes, batch['history_target_boxes'], batch['history_valid'], .2, 1.)):
+    for name, predicted, truth, exists, cw, aw in _observation_box_tasks(batch, output):
         exists = exists.bool()
         predicted = transform_boxes(torch.where(exists[..., None], predicted.detach(), 0.), yaw_anchor)
         truth = transform_boxes(torch.where(exists[..., None], truth.detach(), 0.), yaw_anchor)
@@ -243,13 +249,9 @@ def compute_losses(batch, output, *, enable_b1=True, q0_exact_iou=None, q0_cente
     losses = {}
     yaw_anchor = anchor_yaw(batch, target)
     q0_weights = _q0_axis_weights(batch['box_size'], q0_center_weighting)
-    for name, predicted, truth, valid, center_weight, angle_weight, endpoint_mean in (
-        ('coarse', observation.coarse_box, target, observation.sequence_valid, 2., 10., False),
-        ('main', _base_q0(decoder), target, observation.sequence_valid, 2., 10., False),
-        ('history', decoder.history_boxes, batch['history_target_boxes'],
-         batch['history_valid'].bool(), .2, 1., True)):
+    for name, predicted, truth, valid, center_weight, angle_weight in _observation_box_tasks(batch, output):
         center, angle = local_observation_box_terms(predicted, truth, valid, yaw_anchor,
-            center_weight, angle_weight, endpoint_mean=endpoint_mean,
+            center_weight, angle_weight, endpoint_mean=(name == 'history'),
             axis_weights=q0_weights if name == 'main' else None)
         losses['loss_' + name] = center + angle
         # 已加权分项仅供日志，不重复进入 loss_total。
@@ -294,8 +296,10 @@ def compute_losses(batch, output, *, enable_b1=True, q0_exact_iou=None, q0_cente
         numerator = .5 * quality_error.detach()
         diagnostic_sink['loss_main_quality'] = dict(numerator=numerator, denominator=denominator,
             batch_contribution=numerator / denominator.sum().clamp_min(1.))
-    losses['loss_total'] = (
-        losses['loss_coarse'] + losses['loss_main'] + losses['loss_history']
+    box_loss_total = losses['loss_coarse'] + losses['loss_main']
+    if 'loss_history' in losses:
+        box_loss_total = box_loss_total + losses['loss_history']
+    losses['loss_total'] = (box_loss_total
         + .1 * losses['loss_seg'] + losses['loss_bc']
         + .1 * losses['loss_physical'] + .05 * losses['loss_sigma']
         + .5 * losses['loss_quality'])

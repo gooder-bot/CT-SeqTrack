@@ -74,7 +74,7 @@ DEFAULTS = dict(SHARED_DEFAULTS, **V35_DEFAULTS,
     v41_patrol_seconds=1., v41_weak_patrol_seconds=.2,
     v41_history_training='legacy', v41_history_bank=None, v41_fixed_replay_bank=None,
     v41_local_vote=False, v41_local_prefix_bank=None, v41_support_center=False,
-    v41_mini_soft_weight=False,
+    v41_mini_soft_weight=False, v41_decoder_query_count=32,
     v41_foreground_containment=False, v41_k0_odometry=False, v41_oxts_path=None,
     v41_activation_policy='active_from_epoch1_v1',
     v41_gain_margin=0., v41_trust_threshold=.5, v41_min_support=3,
@@ -181,6 +181,8 @@ def recipe_identity(config):
         identity['cold_selection'] = 'zero_support_kitti_oxts_static_world_xy_v1'
     if config.get('v41_mini_soft_weight'):
         identity['mini_current_weight'] = 'seg128_probability_bounded_residual_v1'
+    if config.get('v41_decoder_query_count', 32) == 8:
+        identity.update(decoder_query_count=8, history_box_reconstruction=False)
     return identity
 
 
@@ -242,6 +244,8 @@ def normalize_config(config=None):
         raise ValueError('v41 execution revision mismatch; use the original frozen source')
     if cfg.v41_q0_center_weighting not in ('uniform', 'inverse_lwh'):
         raise ValueError('v41_q0_center_weighting must be uniform or inverse_lwh')
+    if type(cfg.v41_decoder_query_count) is not int or cfg.v41_decoder_query_count not in (8, 32):
+        raise ValueError('v41_decoder_query_count must be 8 or 32')
     if type(cfg.v41_joint_search) is not bool:
         raise ValueError('v41_joint_search must be bool')
     if type(cfg.v41_local_vote) is not bool:
@@ -494,6 +498,9 @@ def config_identity(config):
         payload.pop('v41_local_vote')
     if not cfg.v41_mini_soft_weight:
         payload.pop('v41_mini_soft_weight')
+    # 已有 32-query 运行采用隐式默认值，保留其配置指纹。
+    if cfg.v41_decoder_query_count == 32:
+        payload.pop('v41_decoder_query_count')
     if not cfg.v41_support_center:
         payload.pop('v41_support_center')
     if not cfg.v41_foreground_containment:

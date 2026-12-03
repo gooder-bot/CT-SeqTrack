@@ -47,6 +47,7 @@ def parse_config(argv=None):
     parser.add_argument('--diagnostics_level', choices=('summary', 'full'))
     parser.add_argument('--full_diagnostic_epochs', nargs='*', type=int)
     parser.add_argument('--eval_split', choices=('test', 'dev'))
+    parser.add_argument('--v41_decoder_query_count', type=int, choices=(8, 32))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
     for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry',
                 'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight'):
@@ -324,7 +325,7 @@ def _run(config, *, loaders=None, command_line=None):
                     run_type='engineering' if config.ct_engineering_check else 'formal',
                     actual_recipe={key: config[key] for key in ('epoch', 'batch_size', 'workers', 'seed', 'lr',
                         'wd', 'lr_schedule', 'lr_milestones', 'lr_decay_step', 'lr_decay_rate', 'lr_warmup_steps',
-                        'v41_arm', 'v41_q0_center_weighting', 'dataset', 'category_name')},
+                        'v41_arm', 'v41_q0_center_weighting', 'v41_decoder_query_count', 'dataset', 'category_name')},
                     command_line=list(command_line or []),
                     evaluation_rng_policy=EVALUATION_RNG_POLICY,
                     evaluation_protocol=dict(split=config.eval_split,

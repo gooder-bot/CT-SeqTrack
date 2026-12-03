@@ -21,7 +21,7 @@ CT_OVERRIDE_KEYS = (
     'progress_refresh_seconds', 'plain_log_interval_seconds', 'log_every_n_steps',
     'diagnostics_level', 'full_diagnostic_epochs', 'tensorboard',
     'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry', 'v41_oxts_path',
-    'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight',
+    'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight', 'v41_decoder_query_count',
     'eval_split', 'checkpoint_every_n_epochs',
     'report_checkpoint', 'report_last_k')
 
@@ -141,6 +141,7 @@ def parse_args(argv=None):
     parser.add_argument('--console_mode', choices=('auto', 'bar', 'plain'))
     parser.add_argument('--diagnostics_level', choices=('summary', 'full'))
     parser.add_argument('--eval_split', choices=('dev', 'test'))
+    parser.add_argument('--v41_decoder_query_count', type=int, choices=(8, 32))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
     for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry',
                 'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight'):

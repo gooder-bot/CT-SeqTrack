@@ -1,4 +1,4 @@
-"""v41 紧凑四框 decoder：三个历史框与 q0，仅读取 B0 local/global K/V。"""
+"""v41 decoder：q0 可选配三个历史重建框，两种模式都读取四帧 B0 K/V。"""
 from __future__ import annotations
 
 from dataclasses import replace
@@ -44,12 +44,16 @@ def _consume_removed_projection_rng(*, xavier: bool):
 
 
 class SharedHypothesisDecoder(nn.Module):
-    """共享 fine pose head；四个输出框均有八角点 query。"""
+    """共享 fine pose head，每个待预测框使用八个角点 query。"""
 
     def __init__(self, prior_dim: int = 128, dropout: float = .2, *,
                  query_context: bool = False, time_scale: float = .5,
-                 initial_context: bool = False, local_observation: bool = False):
+                 initial_context: bool = False, local_observation: bool = False,
+                 query_count: int = 32):
         super().__init__()
+        if type(query_count) is not int or query_count not in (8, 32):
+            raise ValueError('decoder query_count must be 8 or 32')
+        self.query_count = query_count
         self.execution_profile = 'legacy'
         self.compact_attention_masks = False
         self.eval_fa2_restore = False
@@ -178,8 +182,7 @@ class SharedHypothesisDecoder(nn.Module):
         return (torch.cat((local.reshape(batch, frames * tokens, 64), global_source), dim=1),
                 torch.cat((flat_valid, flat_valid), dim=1))
 
-    @staticmethod
-    def _seeds(observation: ObservationFeatures, history_boxes: Tensor,
+    def _seeds(self, observation: ObservationFeatures, history_boxes: Tensor,
                history_valid: Tensor, prior: PriorContext):
         batch = len(observation.coarse_box)
         prior_box = prior.box.detach().to(observation.coarse_box)
@@ -189,11 +192,21 @@ class SharedHypothesisDecoder(nn.Module):
         if coarse.shape != (batch, 4) or not bool(torch.isfinite(coarse).all()):
             raise ValueError("coarse_box must be finite [B,4]")
         effective_coarse = torch.where(observation.sequence_valid[:, None].bool(), coarse, prior_box)
+        # q0 始终存在；sequence_valid 单独表示是否有真实观测。
+        q0_valid = torch.ones_like(history_valid[:, :1])
+        if self.query_count == 8:
+            return effective_coarse[:, None], q0_valid, prior_box
         history = torch.where(history_valid[..., None], history_boxes, 0.).detach()
         seeds = torch.cat((history, effective_coarse[:, None]), dim=1)
-        # q0 query 永远存在；是否是真实观测由 sequence_valid 单独判定。
-        query_valid = torch.cat((history_valid, torch.ones_like(history_valid[:, :1])), dim=1)
+        query_valid = torch.cat((history_valid, q0_valid), dim=1)
         return seeds, query_valid, prior_box
+
+    def _q0_corner_offset(self, embedding: Tensor) -> Tensor:
+        current = embedding[:, None]
+        if self.query_count == 8:
+            return current  # 广播到 q0 的八个角点。
+        history = torch.zeros_like(current).expand(-1, 3, -1)
+        return torch.cat((history, current), dim=1).repeat_interleave(8, dim=1)
 
     def _prior_embedding(self, observation: ObservationFeatures, prior: PriorContext,
                          effective_coarse: Tensor, size: Tensor, times: Tensor) -> Tensor:
@@ -240,47 +253,52 @@ class SharedHypothesisDecoder(nn.Module):
         yaw_anchor = anchor_yaw(batch, reference)
         local_seeds = transform_boxes(seeds, yaw_anchor)
         # q0 直接预测 anchor-local 最终中心；历史框输出 seed 残差。
-        output_reference = torch.cat((local_seeds[:, :3, :3],
-            torch.zeros_like(local_seeds[:, 3:4, :3])), dim=1)
+        output_reference = torch.zeros_like(local_seeds[:, -1:, :3])
+        if self.query_count == 32:
+            output_reference = torch.cat((local_seeds[:, :-1, :3], output_reference), dim=1)
         local_prior = replace(prior,
             box=transform_boxes(prior.box.detach().to(reference), yaw_anchor),
             direction_xy=rotate_xy(prior.direction_xy.detach().to(reference), yaw_anchor))
-        # 主路两条可微路径独立累积，保留原梯度归约顺序。无图路径直接复用。
-        corners_input = transform_boxes(seeds, yaw_anchor) if local_seeds.requires_grad else local_seeds
+        # 32-query 训练保留既有梯度归约顺序；单框和无图路径复用坐标变换。
+        corners_input = local_seeds
+        if self.query_count == 32 and local_seeds.requires_grad:
+            corners_input = transform_boxes(seeds, yaw_anchor)
         corners = box_corners_xyz(corners_input, size[:, None])
-        query_times = torch.cat((times[:, :3], times[:, -1:]), dim=1)
+        box_count = seeds.shape[1]
+        query_times = times[:, -box_count:]
         corner_input = torch.cat((corners,
             query_times[:, :, None, None].expand(-1, -1, 8, -1),
             output_reference.detach()[:, :, None].expand(-1, -1, 8, -1)), dim=-1)
-        queries = self.corner_projection(corner_input.reshape(batch_size, 32, 7))
-        prior_embedding = self._prior_embedding(observation, local_prior, local_seeds[:, 3], size, times)
-        prior_by_query = torch.cat((torch.zeros_like(prior_embedding[:, None]).expand(-1, 3, -1),
-                                    prior_embedding[:, None]), dim=1)
-        queries = queries + prior_by_query.repeat_interleave(8, dim=1)
+        queries = self.corner_projection(corner_input.reshape(batch_size, self.query_count, 7))
+        prior_embedding = self._prior_embedding(observation, local_prior, local_seeds[:, -1], size, times)
+        queries = queries + self._q0_corner_offset(prior_embedding)
         context_norm = None
         if self.query_context:
-            context = self._query_context(observation, batch, local_seeds[:, :3], history_valid, size,
+            local_history = local_seeds[:, :-1]
+            if self.query_count == 8 and shared_descriptor is None:
+                history = torch.where(history_valid[..., None], history_boxes, 0.).detach()
+                local_history = transform_boxes(history, yaw_anchor)
+            context = self._query_context(observation, batch, local_history, history_valid, size,
                                           descriptor=shared_descriptor)
-            # 三个历史重建 query 不读当前上下文；q0 保持原上下文。
-            context_by_query = torch.cat((torch.zeros_like(context[:, None]).expand(-1, 3, -1),
-                                         context[:, None]), dim=1)
-            queries = queries + context_by_query.repeat_interleave(8, dim=1)
+            queries = queries + self._q0_corner_offset(context)
             if include_local_diagnostics:
                 context_norm = context.detach().norm(dim=-1)
         local_diagnostics = {}
         if self.local_observation:
             local_increment, local_diagnostics = self.local_reader(
-                observation, batch, seeds[:, 3:], query_valid[:, 3:], pool=current_pool,
+                observation, batch, seeds[:, -1:], query_valid[:, -1:], pool=current_pool,
                 diagnostics=include_local_diagnostics)
-            history_increment = local_increment.new_zeros(batch_size, 3, 8, 64)
-            queries = queries + torch.cat((history_increment, local_increment), dim=1).reshape(batch_size, 32, 64)
+            if self.query_count == 32:
+                history_increment = local_increment.new_zeros(batch_size, 3, 8, 64)
+                local_increment = torch.cat((history_increment, local_increment), dim=1)
+            queries = queries + local_increment.reshape(batch_size, self.query_count, 64)
         kv, source_valid = self.encode_sources(observation, history_valid)
         corner_valid = query_valid.repeat_interleave(8, dim=1)
         allowed = self._attention_mask(corner_valid, source_valid)
         with torch.autocast(device_type=queries.device.type, enabled=False):
             decoded, _ = self.decoder(queries, None, kv, allowed,
                 query_valid=corner_valid[..., None], zero_invalid_rows=True)
-        features = self.box_projection(decoded.reshape(batch_size, 4, 8 * 64))
+        features = self.box_projection(decoded.reshape(batch_size, box_count, 8 * 64))
         features = torch.where(query_valid[..., None], features, 0.)
         residual = self.pose_head(features)
         sine, cosine = residual[..., 3], residual[..., 4]
@@ -292,9 +310,9 @@ class SharedHypothesisDecoder(nn.Module):
         boxes = transform_boxes(boxes, yaw_anchor, to_world=True)
         boxes = torch.where(query_valid[..., None], boxes, 0.)
         # 历史真实点可预测当前框；全空序列的 q0 输出原 prior。
-        q0 = torch.where(observation.sequence_valid[:, None].bool(), boxes[:, 3], prior_box)
+        q0 = torch.where(observation.sequence_valid[:, None].bool(), boxes[:, -1], prior_box)
         # q0 quality 保留空序列监督，不能按 sequence_valid 屏蔽。
-        quality = self.quality_head(features[:, 3]).squeeze(-1)
+        quality = self.quality_head(features[:, -1]).squeeze(-1)
         return DecoderOutput(q0_box=q0, q0_quality_logits=quality,
-            history_boxes=boxes[:, :3], query_context_norm=context_norm,
-            q0_context=features[:, 3] if self.emit_q0_context else None, **local_diagnostics)
+            history_boxes=boxes[:, :-1] if self.query_count == 32 else None, query_context_norm=context_norm,
+            q0_context=features[:, -1] if self.emit_q0_context else None, **local_diagnostics)
