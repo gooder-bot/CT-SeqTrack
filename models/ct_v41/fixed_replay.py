@@ -14,6 +14,7 @@ import zlib
 import numpy as np
 import torch
 
+from .attention import native_attention_restore
 from .data import BatchBuilder, RawEndpointDataset, ReadyQueueBatchSampler, stable_seed
 from .config import config_identity
 from .joint_replay import CAPACITY_PER_CATEGORY, CATEGORIES, observe_joint_prefix
@@ -195,7 +196,7 @@ def _publish(path, host, train_dataset, origin, seed):
         if q0_epoch is not None:
             host.tracker.q0_epoch = origin['epoch']
         conn = sqlite3.connect(tmp)
-        with conn, torch.no_grad():
+        with conn, torch.no_grad(), native_attention_restore():
             conn.execute('CREATE TABLE metadata(payload TEXT NOT NULL)')
             conn.execute('CREATE TABLE prefixes(track INTEGER, frame INTEGER, track_key TEXT, scan INTEGER, '
                          'kind TEXT, state BLOB, PRIMARY KEY(track, frame)) WITHOUT ROWID')

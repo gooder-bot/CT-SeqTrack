@@ -1,0 +1,9 @@
+rule,track,start_scan,native_frames,arm_frames,tail_available
+severe_to_three,0019/63,572,,30,154
+three_to_three,0019/63,561,,41,165
+severe_to_three,0020/106,421,,,17
+three_to_three,0020/106,419,,,19
+severe_to_three,0020/122,645,7,7,192
+three_to_three,0020/122,639,13,13,198
+three_to_three,0020/126,36,7,7,55
+three_to_three,0020/63,457,,,7

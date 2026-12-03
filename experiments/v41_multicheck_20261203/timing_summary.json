@@ -1,0 +1,95 @@
+{
+  "donor": "k0_e30",
+  "gpu": 1,
+  "warm": 10,
+  "measurements": [
+    {
+      "arm": "original",
+      "updates": 50,
+      "main_endpoints": 800,
+      "aux_endpoints": 64,
+      "wall_s": 18.650719603989273,
+      "full_step_ms": 373.01439207978547,
+      "optimizer_stream_median_ms": 34.39556884765625,
+      "optimizer_host_median_ms": 34.3258369830437,
+      "peak_allocated_mib": 2728.0986328125,
+      "peak_reserved_mib": 4260.0,
+      "all_endpoints_per_sec": 46.32529030221417,
+      "measurement_pid": 4088015,
+      "start_utc": "2026-12-03T11:30:02.467847+00:00",
+      "end_utc": "2026-12-03T11:30:21.118570+00:00",
+      "samples_with_own_pid": 2,
+      "other_compute_pids": [],
+      "sm_clock_mhz": [
+        "1740"
+      ]
+    },
+    {
+      "arm": "foreach",
+      "updates": 50,
+      "main_endpoints": 800,
+      "aux_endpoints": 64,
+      "wall_s": 17.491401946987025,
+      "full_step_ms": 349.8280389397405,
+      "optimizer_stream_median_ms": 9.426415920257568,
+      "optimizer_host_median_ms": 9.368619997985661,
+      "peak_allocated_mib": 2728.0986328125,
+      "peak_reserved_mib": 4260.0,
+      "all_endpoints_per_sec": 49.39569753291433,
+      "measurement_pid": 4090909,
+      "start_utc": "2026-12-03T11:32:47.165190+00:00",
+      "end_utc": "2026-12-03T11:33:04.656595+00:00",
+      "samples_with_own_pid": 2,
+      "other_compute_pids": [],
+      "sm_clock_mhz": [
+        "1740"
+      ]
+    },
+    {
+      "arm": "foreach",
+      "updates": 50,
+      "main_endpoints": 800,
+      "aux_endpoints": 64,
+      "wall_s": 17.66744239302352,
+      "full_step_ms": 353.3488478604704,
+      "optimizer_stream_median_ms": 10.895040035247803,
+      "optimizer_host_median_ms": 10.832366009708494,
+      "peak_allocated_mib": 2728.0986328125,
+      "peak_reserved_mib": 4260.0,
+      "all_endpoints_per_sec": 48.903513071092526,
+      "measurement_pid": 4095824,
+      "start_utc": "2026-12-03T11:35:08.062502+00:00",
+      "end_utc": "2026-12-03T11:35:25.729947+00:00",
+      "samples_with_own_pid": 1,
+      "other_compute_pids": [],
+      "sm_clock_mhz": [
+        "1740"
+      ]
+    },
+    {
+      "arm": "original",
+      "updates": 50,
+      "main_endpoints": 800,
+      "aux_endpoints": 64,
+      "wall_s": 17.95950872695539,
+      "full_step_ms": 359.19017453910783,
+      "optimizer_stream_median_ms": 30.455215454101562,
+      "optimizer_host_median_ms": 30.402116535697132,
+      "peak_allocated_mib": 2728.0986328125,
+      "peak_reserved_mib": 4260.0,
+      "all_endpoints_per_sec": 48.108220171035306,
+      "measurement_pid": 4102171,
+      "start_utc": "2026-12-03T11:37:31.280430+00:00",
+      "end_utc": "2026-12-03T11:37:49.239942+00:00",
+      "samples_with_own_pid": 3,
+      "other_compute_pids": [],
+      "sm_clock_mhz": [
+        "1740"
+      ]
+    }
+  ],
+  "foreach_wall_time_change_percent": [
+    -6.21594062651758,
+    -1.6262490158960086
+  ]
+}

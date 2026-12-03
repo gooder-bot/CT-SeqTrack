@@ -67,11 +67,15 @@ dev_args=(--eval_split dev --check_val_every_n_epoch 1 --report_checkpoint last
 | 训练 | `epoch=60`、`batch_size=16`、`workers=4`、`seed=42` |
 | 优化 | `lr=0.00015`、`wd=0`、`lr_schedule=multistep`、`lr_milestones=[20,40]`、`lr_decay_rate=0.2`、`lr_warmup_steps=0` |
 | CPU 点云缓存 | `ct_pointcloud_cache_bytes=268435456` |
+| Adam 张量更新 | `v41_adam_foreach=true`，训练使用同一 Adam 的 foreach 后端 |
+| FA2 输出回填 | `v41_eval_fa2_restore=true`，无梯度推理时在回填有效槽的同一次写入中将 BF16 转为 FP32 |
 | 控制台 | `console_mode=auto`、`progress_refresh_seconds=1`、`plain_log_interval_seconds=30` |
 | 标量/诊断 | `log_every_n_steps=50`、`diagnostics_level=summary`、`full_diagnostic_epochs=[]` |
 | 可选日志 | `tensorboard=false`、`v41_memory_logging=false` |
 | 评估/保存 | `eval_split=test`、`check_val_every_n_epoch=1`、`checkpoint_every_n_epochs=1` |
 | 报告选择 | `report_checkpoint=best_precision`、`report_last_k=3` |
+
+直接使用原 v41 命令即可开启这两项。可分别追加 `--no-v41_adam_foreach` 或 `--no-v41_eval_fa2_restore` 回到逐张量 Adam 或先转换再回填的 FA2 路径。YAML 也可将对应键设为 `false`。解析结果写入 `resolved_config.yaml`，启动清单的 `execution_options` 记录请求的开关。FA2 快路要求符合条件的 CUDA/Triton 环境及 decoder 生成的唯一槽索引，训练反传沿用原路径。历史正式 checkpoint 仍按其原运行源码恢复。
 
 调度器仍只有 `step`、`multistep`、`piecewise`。从含 milestones 的 YAML 切换到 step 时，显式传空列表：`--lr_schedule step --lr_milestones`。布尔开关采用 `--tensorboard` / `--no-tensorboard`、`--v41_memory_logging` / `--no-v41_memory_logging`；列表可用 `--full_diagnostic_epochs 1 10 40`，空列表用单独的 `--full_diagnostic_epochs`。旧 `v41_diagnostics`、`v35_train_diagnostics` 保留读取兼容，新诊断档位优先；旧 `v31_evaluate_late3` / `--no_late3` 不再触发训练后的自动 late3 复测。
 

@@ -1,0 +1,4 @@
+native,epoch,tau,geom,frames,native_n,shadow_n,own_majority,neighbour,zero_own,own,points,t
+k58_native,58,0.3,bad,1,2,4,0,0,1,0,4,0.5623219013214111
+k58_native,58,0.7,bad,2,7,1,0,0,1,1,7,1.3393869400024414
+k58_native,58,0.7,good,1,3,2,1,0,0,3,3,0.7268361449241638

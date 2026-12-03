@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "case": "round2_e58",
+      "source": "previous full Test",
+      "original": {
+        "success": 72.78019934779573,
+        "precision": 86.21575323572547
+      },
+      "folded": {
+        "success": 72.78175600960962,
+        "precision": 86.21886655973017
+      },
+      "delta": {
+        "precision": 0.0031133240047012123,
+        "success": 0.0015566618138933563
+      },
+      "selected": 81,
+      "trusted_writes": 49,
+      "velocity_updates": 61,
+      "search": 49,
+      "cold_delta": {
+        "success": -0.09756098705820904,
+        "precision": -0.34756097988021395
+      }
+    },
+    {
+      "case": "round2_e59",
+      "source": "new paired full Test",
+      "original": {
+        "success": 71.57145089801554,
+        "precision": 84.61861749528182
+      },
+      "folded": {
+        "success": 71.25700507298515,
+        "precision": 84.25902845340886
+      },
+      "delta": {
+        "success": -0.31444582503038987,
+        "precision": -0.35958904187296525
+      },
+      "selected": 122,
+      "trusted_writes": 109,
+      "velocity_updates": 115,
+      "search": 109,
+      "cold_delta": {
+        "success": -3.8170733370977175,
+        "precision": -5.103658537675699
+      },
+      "roi_ids_changed": 1484,
+      "first_selected": {
+        "track": "0020/12",
+        "step": 12,
+        "scan": 164
+      },
+      "checkpoint": "655f43b2855db6386db6a7ca03681e0b1cd38ab7956b58acf02dccb3e67f1904"
+    },
+    {
+      "case": "k0_e52",
+      "source": "new paired full Test",
+      "original": {
+        "success": 69.49097151539821,
+        "precision": 81.82012746644068
+      },
+      "folded": {
+        "success": 69.50186816227401,
+        "precision": 81.82674328205646
+      },
+      "delta": {
+        "success": 0.010896646875792726,
+        "precision": 0.006615815615774068
+      },
+      "selected": 188,
+      "trusted_writes": 21,
+      "velocity_updates": 18,
+      "search": 21,
+      "cold_delta": {
+        "success": -0.1707316571619515,
+        "precision": -0.10975609692495425
+      },
+      "roi_ids_changed": 1871,
+      "first_selected": {
+        "track": "0020/0",
+        "step": 6,
+        "scan": 6
+      },
+      "checkpoint": "2066c290fc586626c58b612592c75889a3226031bcfc9a0abe5393d099afe30a"
+    },
+    {
+      "case": "k0_e58",
+      "source": "new paired full Test",
+      "original": {
+        "success": 67.50077848962901,
+        "precision": 80.22532672421244
+      },
+      "folded": {
+        "success": 67.48287687408663,
+        "precision": 80.21676507903145
+      },
+      "delta": {
+        "success": -0.01790161554238523,
+        "precision": -0.008561645180989785
+      },
+      "selected": 130,
+      "trusted_writes": 83,
+      "velocity_updates": 94,
+      "search": 82,
+      "cold_delta": {
+        "success": 7.2688592922531825e-09,
+        "precision": -0.036585366398824704
+      },
+      "roi_ids_changed": 1632,
+      "first_selected": {
+        "track": "0019/88",
+        "step": 30,
+        "scan": 1000
+      },
+      "checkpoint": "6159cbc40a862f0e575f34b118538f83adcd07d83eb3a156cfaf0a1851b95a33"
+    },
+    {
+      "case": "six_e63",
+      "source": "new paired full Test",
+      "original": {
+        "success": 70.96123916675728,
+        "precision": 82.6482719355837
+      },
+      "folded": {
+        "success": 70.92543594376212,
+        "precision": 82.55526135069032
+      },
+      "delta": {
+        "success": -0.03580322299515615,
+        "precision": -0.09301058489337777
+      },
+      "selected": 106,
+      "trusted_writes": 137,
+      "velocity_updates": 126,
+      "search": 136,
+      "cold_delta": {
+        "success": 0.012195139396474985,
+        "precision": -0.10975610055938034
+      },
+      "roi_ids_changed": 1667,
+      "first_selected": {
+        "track": "0019/88",
+        "step": 83,
+        "scan": 1053
+      },
+      "checkpoint": "d7ca6cf4607483753ecb96aaa37ec1d7cd78b001dc7f01e9c577ef69289ae7da"
+    }
+  ],
+  "declined_any_metric": [
+    "round2_e59",
+    "k0_e58",
+    "six_e63"
+  ],
+  "no_drop": 2,
+  "confirmation": {
+    "selection_rule": "first registered donor with any unrounded full-Test decrease",
+    "order": [
+      "round2_e59",
+      "k0_e52",
+      "k0_e58",
+      "six_e63"
+    ],
+    "declines": [
+      "round2_e59",
+      "k0_e58",
+      "six_e63"
+    ],
+    "repeat": "round2_e59",
+    "first": {
+      "success": 71.25700507298515,
+      "precision": 84.25902845340886,
+      "initializations": 120,
+      "predictions": 6304,
+      "fa_calls": 6102
+    },
+    "second": {
+      "success": 71.25700507298515,
+      "precision": 84.25902845340886,
+      "initializations": 120,
+      "predictions": 6304,
+      "fa_calls": 6102
+    },
+    "first_frames_sha256": "ec1239c6a9d60f0c0c9d6b82d95810b6f24c6fe7c69abeb6936a5b1b9f55b101",
+    "repeated_frames_sha256": "ec1239c6a9d60f0c0c9d6b82d95810b6f24c6fe7c69abeb6936a5b1b9f55b101",
+    "all_recorded_fields_and_scores_exact": true
+  }
+}

@@ -1,0 +1,1167 @@
+{
+  "checkpoint": "917c36af9a6fe4908e9d50f8bbf73786051738651aae444fac74418fa7e7cf96",
+  "source": "263f05e72a39b442aaa3ebd6fee809fc17c8e5b3089b2d665fef6c3e58b5024b",
+  "count_begin": [
+    10,
+    160,
+    0,
+    0
+  ],
+  "count_end": [
+    60,
+    960,
+    4,
+    64
+  ],
+  "main_plan": [
+    "0aad0a05687cddef47cb61586256be97f15382dced739eceec49c59ee229bf34",
+    800
+  ],
+  "aux_plan": [
+    "f4c5e21b06c71808dfceb9d1ad90f0fd6204ae0c19c9f8c43d003498826679cc",
+    64
+  ],
+  "aux_indices": [
+    11,
+    24,
+    37,
+    50
+  ],
+  "cfg": {
+    "v31_temporal_backend": "cfc",
+    "dataset": "kitti_mf",
+    "version": "kitti_tracking",
+    "category_name": "Car",
+    "path": "/home/lishengjie/data/cxtrack/training",
+    "ct_coordinate_mode": "sensor_relative",
+    "ct_partition_seed": 42,
+    "ct_frame_stride": 1,
+    "ct_pointcloud_cache_bytes": 268435456,
+    "kitti_frame_period": 0.1,
+    "hist_num": 3,
+    "point_sample_size": 1024,
+    "bb_scale": 1.25,
+    "bb_offset": 2.0,
+    "time_scale": 0.5,
+    "v31_long_window": 8,
+    "v31_curriculum_epochs": 10,
+    "v32_reserve_windows": 112,
+    "v32_seed_translation": 0.3,
+    "v32_seed_yaw_degrees": 1.5,
+    "batch_size": 16,
+    "workers": 4,
+    "seed": 42,
+    "epoch": 60,
+    "wd": 0.0,
+    "lr_decay_step": 20,
+    "lr_decay_rate": 0.1,
+    "lr_warmup_steps": 0,
+    "trainer_devices": 1,
+    "accelerator": "auto",
+    "precision": 32,
+    "dynamics_time_mode": "true",
+    "dynamics_time_manifest": null,
+    "v31_evaluate_late3": true,
+    "ct_engineering_check": false,
+    "limit_train_batches": 1.0,
+    "limit_val_batches": 1.0,
+    "checkpoint": null,
+    "init_checkpoint": null,
+    "test": false,
+    "log_dir": "/home/lishengjie/study/lcyu/experiments/v41_lowcost_20261203_pMb7Jc/results/b/time-1-original",
+    "cfg": "cfgs/ct_seqtrack/41_support_center_kitti.yaml",
+    "eval_checkpoint_epoch": null,
+    "v35_seed_policy": "initial_exact_other_perturbed_v1",
+    "v35_history_descriptor_dim": 33,
+    "v35_local_neighbors": 16,
+    "v35_local_radius": 1.0,
+    "v35_local_input_dim": 69,
+    "v35_train_diagnostics": true,
+    "net_model": "ctseqtrackv41",
+    "experiment_family": "ct_seqtrack_v41",
+    "experiment_name": "ct41_support_center_kitti_car_scratch_seed42",
+    "tag": "v41_support_center",
+    "v31_arm": "b1",
+    "v41_arm": "full",
+    "v41_training_recipe": "full",
+    "v31_short_window": 4,
+    "lr": 0.0001,
+    "lr_schedule": "step",
+    "lr_milestones": [],
+    "check_val_every_n_epoch": 1,
+    "execution_profile": "optimized_fp32",
+    "devices": 1,
+    "v41_diagnostics": true,
+    "v41_execution_revision": "v4",
+    "v41_selection_policy": "original_three_then_local_relative_gain_v1",
+    "v41_state_policy": "selected_current_measurement_trusted_v1",
+    "v41_main_policy": "dense_b0_optional_concat_b1_v1",
+    "v41_q0_center_weighting": "uniform",
+    "v41_joint_search": false,
+    "v41_joint_latency": false,
+    "v41_q0_lateral": false,
+    "v41_q0_lateral_warmup_epochs": 10,
+    "v41_q0_lateral_replay": false,
+    "v41_q0_replay_manifest": "/home/lishengjie/study/lcyu/CT-SeqTrack/artifacts/ct_checks/20261128_ideas_review/q0_prefixes.json",
+    "v41_joint_replay": null,
+    "v41_patrol_seconds": 1.0,
+    "v41_weak_patrol_seconds": 0.2,
+    "v41_history_training": "window_1448",
+    "v41_history_bank": "/home/lishengjie/study/lcyu/CT-SeqTrack/artifacts/ct_checks/v41-test-pair-ready-odnbYGul/artifacts/ct_checks/v41_history_pair/history_e57.json",
+    "v41_fixed_replay_bank": null,
+    "v41_local_vote": true,
+    "v41_local_prefix_bank": "/home/lishengjie/study/lcyu/CT-SeqTrack/artifacts/ct_checks/20261128_ideas_review/uniform_e60.sqlite",
+    "v41_support_center": true,
+    "v41_foreground_containment": true,
+    "v41_k0_odometry": true,
+    "v41_oxts_path": "/home/lishengjie/study/lcyu/CT-SeqTrack/artifacts/ct_checks/20261130_k_mechanism_F9fu4zas/run2/data_tracking_oxts.zip",
+    "v41_activation_policy": "active_from_epoch1_v1",
+    "v41_gain_margin": 0.0,
+    "v41_trust_threshold": 0.5,
+    "v41_min_support": 3,
+    "v41_duplicate_xyz_tolerance": 0.0001,
+    "v41_duplicate_yaw_tolerance": 1e-05,
+    "enable_b1": true,
+    "enable_m": true,
+    "enable_b3": true,
+    "v41_search_policy": "dual_roi_guard_v1",
+    "v41_search_main_quota": 768,
+    "v41_search_backup_quota": 256,
+    "v41_search_max_age": 1.5,
+    "v41_m_weight": 0.05,
+    "v41_m_horizons": [
+      2,
+      4
+    ],
+    "v41_m_horizon_weights": [
+      1.0,
+      0.5
+    ],
+    "v41_attention_backend": "fa2_varlen",
+    "v41_attention_precision": "qkv_bf16_only",
+    "v41_memory_logging": false,
+    "v41_recovery_weight": 0.1,
+    "v41_aux_fraction": 0.25,
+    "v41_aux_loss_weight": 0.25,
+    "v41_train_preload_offset": 10.0,
+    "v41_kitti_geometry": "open3dsot_velodyne_v1",
+    "console_mode": "auto",
+    "progress_refresh_seconds": 1.0,
+    "plain_log_interval_seconds": 30.0,
+    "log_every_n_steps": 50,
+    "diagnostics_level": "summary",
+    "full_diagnostic_epochs": [
+      58,
+      59,
+      60
+    ],
+    "tensorboard": false,
+    "eval_split": "test",
+    "checkpoint_every_n_epochs": 1,
+    "report_checkpoint": "last",
+    "report_last_k": 3
+  },
+  "original_param_groups": [
+    {
+      "lr": 1.0000000000000002e-06,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "eps": 1e-06,
+      "weight_decay": 0.0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": false,
+      "initial_lr": 0.0001,
+      "params": 347
+    }
+  ],
+  "scheduler": {
+    "step_size": 20,
+    "gamma": 0.1,
+    "base_lrs": [
+      0.0001
+    ],
+    "last_epoch": 58,
+    "verbose": false,
+    "_step_count": 59,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      1.0000000000000002e-06
+    ]
+  },
+  "initial": {
+    "model": "32c30100c81538020cf39db8dbdb9bf4fc5c8291b281269bdbef669a096a1491",
+    "optimizer": "cf3884f919895bbb08f286f5bae5bb0ce8eef6cf811062d895a340d2b31d1580",
+    "scheduler": "312e8dee4aa950b2933c3f516c0e17543339e45230ff325e0c6fdbcc201b819a",
+    "rng": "65c3497d3b84a0cb5cd01e78612e2c4b96735dc7999e85f01ef419f0aae3c5b3"
+  },
+  "banks": {
+    "local_prefix_sha256": "ad2ccbc9ab90465345965ef6d692dc2fc471f8e5cc4b3d1eaa8fce84b06ab75c",
+    "history_bank_sha256": "17fc02c299dcdc9feaad2b7cd8bd824ca3ba7cefe72b8b3d206269a71ea161d0",
+    "q0_replay_manifest_sha256": "64b7aad932da5ab9717ceea488322065f6741c42bddea9ebb88f0dcdb6b862ae"
+  },
+  "results": {
+    "original": {
+      "windows": [
+        {
+          "window": "time-1-original",
+          "seconds": 28.817436884040944,
+          "per_step_ms": 576.3487376808189,
+          "main_per_s": 27.760969971727043,
+          "all_per_s": 29.981847569465206,
+          "adam_stream_p50_ms": 32.140480041503906,
+          "adam_host_p50_ms": 32.084582024253905,
+          "peak_allocated_mib": 2738.9619140625,
+          "peak_reserved_mib": 3748.0
+        },
+        {
+          "window": "time-6-original",
+          "seconds": 25.48749694309663,
+          "per_step_ms": 509.7499388619326,
+          "main_per_s": 31.38793902696995,
+          "all_per_s": 33.89897414912755,
+          "adam_stream_p50_ms": 30.49238395690918,
+          "adam_host_p50_ms": 30.433946463745087,
+          "peak_allocated_mib": 2738.9619140625,
+          "peak_reserved_mib": 3748.0
+        }
+      ],
+      "pair_wall_delta_ms": [
+        0.0,
+        0.0
+      ],
+      "medians": {
+        "seconds": 27.152466913568787,
+        "per_step_ms": 543.0493382713757,
+        "main_per_s": 29.574454499348498,
+        "all_per_s": 31.940410859296378,
+        "adam_stream_p50_ms": 31.316431999206543,
+        "adam_host_p50_ms": 31.259264243999496,
+        "peak_allocated_mib": 2738.9619140625,
+        "peak_reserved_mib": 3748.0
+      },
+      "first_numeric_by_group": {},
+      "numeric_totals": {},
+      "audit_updates": 32
+    },
+    "foreach": {
+      "windows": [
+        {
+          "window": "time-2-foreach",
+          "seconds": 28.84014066599775,
+          "per_step_ms": 576.802813319955,
+          "main_per_s": 27.739115743745046,
+          "all_per_s": 29.958245003244652,
+          "adam_stream_p50_ms": 9.772208213806152,
+          "adam_host_p50_ms": 9.686182020232081,
+          "peak_allocated_mib": 2738.9619140625,
+          "peak_reserved_mib": 3748.0
+        },
+        {
+          "window": "time-5-foreach",
+          "seconds": 26.37164969497826,
+          "per_step_ms": 527.4329938995652,
+          "main_per_s": 30.335606958723464,
+          "all_per_s": 32.762455515421344,
+          "adam_stream_p50_ms": 9.828895568847656,
+          "adam_host_p50_ms": 9.748246986418962,
+          "peak_allocated_mib": 2738.9619140625,
+          "peak_reserved_mib": 3748.0
+        }
+      ],
+      "pair_wall_delta_ms": [
+        0.4540756391361356,
+        17.683055037632585
+      ],
+      "medians": {
+        "seconds": 27.605895180488005,
+        "per_step_ms": 552.1179036097601,
+        "main_per_s": 29.037361351234253,
+        "all_per_s": 31.360350259332996,
+        "adam_stream_p50_ms": 9.800551891326904,
+        "adam_host_p50_ms": 9.717214503325522,
+        "peak_allocated_mib": 2738.9619140625,
+        "peak_reserved_mib": 3748.0
+      },
+      "first_numeric_by_group": {},
+      "numeric_totals": {},
+      "audit_updates": 32
+    },
+    "fused": {
+      "windows": [
+        {
+          "window": "time-3-fused",
+          "seconds": 27.534872469957918,
+          "per_step_ms": 550.6974493991584,
+          "main_per_s": 29.054065925776293,
+          "all_per_s": 31.378391199838394,
+          "adam_stream_p50_ms": 11.859407901763916,
+          "adam_host_p50_ms": 1.9510535057634115,
+          "peak_allocated_mib": 2739.12841796875,
+          "peak_reserved_mib": 3748.0
+        },
+        {
+          "window": "time-4-fused",
+          "seconds": 27.883392713032663,
+          "per_step_ms": 557.6678542606533,
+          "main_per_s": 28.690913198166196,
+          "all_per_s": 30.986186254019493,
+          "adam_stream_p50_ms": 11.545135974884033,
+          "adam_host_p50_ms": 1.6528814448975027,
+          "peak_allocated_mib": 2739.12841796875,
+          "peak_reserved_mib": 3748.0
+        }
+      ],
+      "pair_wall_delta_ms": [
+        -25.651288281660527,
+        47.91791539872065
+      ],
+      "medians": {
+        "seconds": 27.70913259149529,
+        "per_step_ms": 554.1826518299058,
+        "main_per_s": 28.872489561971243,
+        "all_per_s": 31.182288726928945,
+        "adam_stream_p50_ms": 11.702271938323975,
+        "adam_host_p50_ms": 1.801967475330457,
+        "peak_allocated_mib": 2739.12841796875,
+        "peak_reserved_mib": 3748.0
+      },
+      "first_numeric_by_group": {
+        "parameters": {
+          "step": 1,
+          "field": "tracker.observation.seg_pointnet.seq_per_point.4.0.weight",
+          "row": null,
+          "n": 5,
+          "outside": 0,
+          "max_abs": 7.450580596923828e-09,
+          "first_element": [
+            177,
+            52,
+            0
+          ]
+        },
+        "adam/exp_avg_sq": {
+          "step": 1,
+          "field": "tracker.observation.seg_pointnet.seq_per_point.0.0.weight",
+          "row": null,
+          "n": 247,
+          "outside": 0,
+          "max_abs": 1.1641532182693481e-10,
+          "first_element": [
+            0,
+            0,
+            0
+          ]
+        },
+        "main/candidates": {
+          "step": 2,
+          "field": "boxes",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 128,
+          "outside": 12,
+          "max_abs": 8.20159912109375e-05,
+          "first_element": [
+            0,
+            0,
+            0
+          ]
+        },
+        "main/accepted_box": {
+          "step": 2,
+          "field": "value",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 64,
+          "outside": 5,
+          "max_abs": 7.18832015991211e-05,
+          "first_element": [
+            0,
+            0
+          ]
+        },
+        "main/losses": {
+          "step": 2,
+          "field": "loss_coarse",
+          "row": null,
+          "n": 1,
+          "outside": 0,
+          "max_abs": 3.725290298461914e-09,
+          "first_element": []
+        },
+        "combined_loss": {
+          "step": 2,
+          "field": "value",
+          "row": null,
+          "n": 1,
+          "outside": 0,
+          "max_abs": 6.616115570068359e-06,
+          "first_element": []
+        },
+        "gradients": {
+          "step": 2,
+          "field": "tracker.observation.seg_pointnet.seq_per_point.0.0.weight",
+          "row": null,
+          "n": 896,
+          "outside": 0,
+          "max_abs": 4.857312887907028e-06,
+          "first_element": [
+            0,
+            0,
+            0
+          ]
+        },
+        "main/state_accepted": {
+          "step": 2,
+          "field": "0",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 4,
+          "outside": 0,
+          "max_abs": 4.5865774154663086e-05,
+          "first_element": [
+            0
+          ]
+        },
+        "main/state_trusted_position": {
+          "step": 2,
+          "field": "0",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 4,
+          "outside": 0,
+          "max_abs": 4.5865774154663086e-05,
+          "first_element": [
+            0
+          ]
+        },
+        "main/state_velocity": {
+          "step": 2,
+          "field": "0",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 3,
+          "outside": 0,
+          "max_abs": 0.00045865774154663086,
+          "first_element": [
+            0
+          ]
+        },
+        "main/state_quality": {
+          "step": 2,
+          "field": "0",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            12,
+            2
+          ],
+          "n": 1,
+          "outside": 0,
+          "max_abs": 1.1920928955078125e-07
+        },
+        "adam/exp_avg": {
+          "step": 2,
+          "field": "tracker.observation.seg_pointnet.seq_per_point.0.0.weight",
+          "row": null,
+          "n": 895,
+          "outside": 0,
+          "max_abs": 2.428656443953514e-06,
+          "first_element": [
+            0,
+            0,
+            0
+          ]
+        },
+        "bn": {
+          "step": 2,
+          "field": "tracker.observation.seg_pointnet.seq_per_point2.1.1.running_mean",
+          "row": null,
+          "n": 10,
+          "outside": 0,
+          "max_abs": 5.960464477539063e-08,
+          "first_element": [
+            2
+          ]
+        },
+        "main/inputs": {
+          "step": 3,
+          "field": "points",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            13,
+            2
+          ],
+          "n": 87315,
+          "outside": 1286,
+          "max_abs": 7.200241088867188e-05,
+          "first_element": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "main/support_mask": {
+          "step": 3,
+          "field": "mask",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/20/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            59,
+            3
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            5,
+            203
+          ]
+        },
+        "main/input_ids": {
+          "step": 4,
+          "field": "ids",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0008/13/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            254,
+            2
+          ],
+          "n": 1867,
+          "outside": 1867,
+          "first_element": [
+            9,
+            2,
+            17
+          ]
+        },
+        "main/commit_gates": {
+          "step": 4,
+          "field": "eligible",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0004/2/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            58,
+            2
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            10
+          ]
+        },
+        "main/state_discrete": {
+          "step": 4,
+          "field": "10/previous_measurement_eligible",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0004/2/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            58,
+            2
+          ],
+          "n": 1,
+          "outside": 1
+        },
+        "main/trusted_write": {
+          "step": 4,
+          "field": "10",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0004/2/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            58,
+            2
+          ],
+          "n": 1,
+          "outside": 1
+        },
+        "main/candidate_validity": {
+          "step": 10,
+          "field": "rival",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0002/15/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            62,
+            1
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            5
+          ]
+        },
+        "aux/candidates": {
+          "step": 12,
+          "field": "boxes",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0011/42/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 128,
+          "outside": 94,
+          "max_abs": 0.0009338259696960449,
+          "first_element": [
+            0,
+            0,
+            0
+          ]
+        },
+        "aux/accepted_box": {
+          "step": 12,
+          "field": "value",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0011/42/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 64,
+          "outside": 45,
+          "max_abs": 0.0009338259696960449,
+          "first_element": [
+            0,
+            0
+          ]
+        },
+        "aux/losses": {
+          "step": 12,
+          "field": "loss_success",
+          "row": null,
+          "n": 1,
+          "outside": 1,
+          "max_abs": 5.701184272766113e-05,
+          "first_element": []
+        },
+        "aux/state_accepted": {
+          "step": 12,
+          "field": "0",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0011/42/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 4,
+          "outside": 2,
+          "max_abs": 0.000906825065612793,
+          "first_element": [
+            0
+          ]
+        },
+        "aux/state_trusted_position": {
+          "step": 12,
+          "field": "1",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0012/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 4,
+          "outside": 1,
+          "max_abs": 0.00027925893664360046,
+          "first_element": [
+            0
+          ]
+        },
+        "aux/state_velocity": {
+          "step": 12,
+          "field": "1",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0012/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 3,
+          "outside": 2,
+          "max_abs": 0.0027925893664360046,
+          "first_element": [
+            0
+          ]
+        },
+        "aux/state_quality": {
+          "step": 12,
+          "field": "1",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0012/1/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            1,
+            5
+          ],
+          "n": 1,
+          "outside": 0,
+          "max_abs": 9.000301361083984e-06
+        },
+        "main/selected": {
+          "step": 20,
+          "field": "selected",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0014/9/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            10,
+            2
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            2
+          ]
+        },
+        "main/k0_gates": {
+          "step": 20,
+          "field": "native",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0014/9/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            10,
+            2
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            2
+          ]
+        },
+        "aux/input_ids": {
+          "step": 25,
+          "field": "ids",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0011/0/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 891,
+          "outside": 891,
+          "first_element": [
+            13,
+            2,
+            60
+          ]
+        },
+        "aux/inputs": {
+          "step": 25,
+          "field": "points",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0011/42/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 32064,
+          "outside": 20815,
+          "max_abs": 6.027776718139648,
+          "first_element": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "aux/selected": {
+          "step": 25,
+          "field": "selected",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0005/14/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            6
+          ]
+        },
+        "aux/commit_gates": {
+          "step": 25,
+          "field": "source",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0005/14/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            6
+          ]
+        },
+        "aux/support_mask": {
+          "step": 25,
+          "field": "mask",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0009/47/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 2,
+          "outside": 2,
+          "first_element": [
+            5,
+            76
+          ]
+        },
+        "aux/k0_gates": {
+          "step": 25,
+          "field": "native",
+          "row": [
+            "kitti_v41/kitti_tracking/train/0005/14/Car/open3dsot_velodyne_v1/stride/1/cb006dbcf50af7d36d943b4c9f6bdf1f94fbae5d948df2baa68d20003e91f385",
+            2,
+            5
+          ],
+          "n": 1,
+          "outside": 1,
+          "first_element": [
+            6
+          ]
+        }
+      },
+      "numeric_totals": {
+        "parameters": {
+          "leaves": 10273,
+          "elements": 106433751,
+          "outside": 0,
+          "max_abs": 1.2360513210296631e-05
+        },
+        "adam/exp_avg_sq": {
+          "leaves": 11095,
+          "elements": 119270283,
+          "outside": 1147,
+          "max_abs": 0.00023980438709259033
+        },
+        "main/candidates": {
+          "leaves": 62,
+          "elements": 12142,
+          "outside": 9707,
+          "max_abs": 11.40477180480957
+        },
+        "main/accepted_box": {
+          "leaves": 31,
+          "elements": 1955,
+          "outside": 1598,
+          "max_abs": 0.2559976577758789
+        },
+        "main/losses": {
+          "leaves": 1073,
+          "elements": 1073,
+          "outside": 763,
+          "max_abs": 0.05436094105243683
+        },
+        "combined_loss": {
+          "leaves": 31,
+          "elements": 31,
+          "outside": 29,
+          "max_abs": 0.018020063638687134
+        },
+        "gradients": {
+          "leaves": 10747,
+          "elements": 119369939,
+          "outside": 20224060,
+          "max_abs": 0.26137909293174744
+        },
+        "main/state_accepted": {
+          "leaves": 495,
+          "elements": 1954,
+          "outside": 1080,
+          "max_abs": 0.22827598452568054
+        },
+        "main/state_trusted_position": {
+          "leaves": 447,
+          "elements": 1787,
+          "outside": 1011,
+          "max_abs": 0.4073236584663391
+        },
+        "main/state_velocity": {
+          "leaves": 251,
+          "elements": 753,
+          "outside": 694,
+          "max_abs": 1.6730660200118779
+        },
+        "main/state_quality": {
+          "leaves": 428,
+          "elements": 428,
+          "outside": 122,
+          "max_abs": 0.3606990575790405
+        },
+        "adam/exp_avg": {
+          "leaves": 10747,
+          "elements": 120361442,
+          "outside": 15109316,
+          "max_abs": 0.14008601009845734
+        },
+        "bn": {
+          "leaves": 1586,
+          "elements": 399307,
+          "outside": 233080,
+          "max_abs": 0.2635488510131836
+        },
+        "main/inputs": {
+          "leaves": 120,
+          "elements": 1413476,
+          "outside": 1144699,
+          "max_abs": 8.876829147338867
+        },
+        "main/support_mask": {
+          "leaves": 30,
+          "elements": 5043,
+          "outside": 5043,
+          "max_abs": 0.0
+        },
+        "main/input_ids": {
+          "leaves": 52,
+          "elements": 136855,
+          "outside": 136855,
+          "max_abs": 0.0
+        },
+        "main/commit_gates": {
+          "leaves": 4,
+          "elements": 5,
+          "outside": 5,
+          "max_abs": 0.0
+        },
+        "main/state_discrete": {
+          "leaves": 6,
+          "elements": 6,
+          "outside": 6,
+          "max_abs": 0.10000000000000053
+        },
+        "main/trusted_write": {
+          "leaves": 1,
+          "elements": 1,
+          "outside": 1,
+          "max_abs": 0.0
+        },
+        "main/candidate_validity": {
+          "leaves": 2,
+          "elements": 2,
+          "outside": 2,
+          "max_abs": 0.0
+        },
+        "aux/candidates": {
+          "leaves": 4,
+          "elements": 762,
+          "outside": 593,
+          "max_abs": 0.13025856018066406
+        },
+        "aux/accepted_box": {
+          "leaves": 2,
+          "elements": 128,
+          "outside": 95,
+          "max_abs": 0.02763056755065918
+        },
+        "aux/losses": {
+          "leaves": 20,
+          "elements": 20,
+          "outside": 14,
+          "max_abs": 0.0018660277128219604
+        },
+        "aux/state_accepted": {
+          "leaves": 32,
+          "elements": 128,
+          "outside": 53,
+          "max_abs": 0.027138829231262207
+        },
+        "aux/state_trusted_position": {
+          "leaves": 26,
+          "elements": 104,
+          "outside": 42,
+          "max_abs": 0.027138829231262207
+        },
+        "aux/state_velocity": {
+          "leaves": 26,
+          "elements": 78,
+          "outside": 73,
+          "max_abs": 0.2763056755065971
+        },
+        "aux/state_quality": {
+          "leaves": 26,
+          "elements": 26,
+          "outside": 1,
+          "max_abs": 0.0007512569427490234
+        },
+        "main/selected": {
+          "leaves": 3,
+          "elements": 4,
+          "outside": 4,
+          "max_abs": 0.0
+        },
+        "main/k0_gates": {
+          "leaves": 5,
+          "elements": 5,
+          "outside": 5,
+          "max_abs": 0.0
+        },
+        "aux/input_ids": {
+          "leaves": 1,
+          "elements": 891,
+          "outside": 891,
+          "max_abs": 0.0
+        },
+        "aux/inputs": {
+          "leaves": 4,
+          "elements": 32301,
+          "outside": 20965,
+          "max_abs": 6.027776718139648
+        },
+        "aux/selected": {
+          "leaves": 1,
+          "elements": 1,
+          "outside": 1,
+          "max_abs": 0.0
+        },
+        "aux/commit_gates": {
+          "leaves": 1,
+          "elements": 1,
+          "outside": 1,
+          "max_abs": 0.0
+        },
+        "aux/support_mask": {
+          "leaves": 1,
+          "elements": 2,
+          "outside": 2,
+          "max_abs": 0.0
+        },
+        "aux/k0_gates": {
+          "leaves": 1,
+          "elements": 1,
+          "outside": 1,
+          "max_abs": 0.0
+        }
+      },
+      "audit_updates": 32
+    }
+  },
+  "fixed_gradient": {
+    "reference": "E59 original, first real step",
+    "gradient_parameters": 347,
+    "results": {
+      "original": {
+        "parameters": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/exp_avg": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/exp_avg_sq": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/step": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        }
+      },
+      "foreach": {
+        "parameters": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/exp_avg": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/exp_avg_sq": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/step": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        }
+      },
+      "fused": {
+        "parameters": {
+          "leaves": 347,
+          "different_leaves": 45,
+          "elements": 314,
+          "outside": 0,
+          "max_abs": 7.450580596923828e-09,
+          "first": {
+            "field": "tracker.observation.seg_pointnet.seq_per_point.4.0.weight",
+            "n": 5,
+            "outside": 0,
+            "max_abs": 7.450580596923828e-09,
+            "first_element": [
+              177,
+              52,
+              0
+            ]
+          }
+        },
+        "adam/exp_avg": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        },
+        "adam/exp_avg_sq": {
+          "leaves": 347,
+          "different_leaves": 340,
+          "elements": 1053775,
+          "outside": 0,
+          "max_abs": 2.9802322387695312e-08,
+          "first": {
+            "field": "tracker.observation.seg_pointnet.seq_per_point.0.0.weight",
+            "n": 247,
+            "outside": 0,
+            "max_abs": 1.1641532182693481e-10,
+            "first_element": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "adam/step": {
+          "leaves": 347,
+          "different_leaves": 0,
+          "elements": 0,
+          "outside": 0,
+          "max_abs": 0.0,
+          "first": null
+        }
+      }
+    }
+  }
+}

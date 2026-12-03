@@ -1,0 +1,103 @@
+{
+  "stages": {
+    "C.prepare_to_commit": {
+      "calls": 4,
+      "kernel_sum_us": 28900,
+      "host_us": 327112
+    },
+    "C.mini.weights": {
+      "calls": 4,
+      "kernel_sum_us": 31,
+      "host_us": 356
+    },
+    "C.mini.mul_and_groupmax": {
+      "calls": 4,
+      "kernel_sum_us": 18,
+      "host_us": 830
+    },
+    "C.fa.input_pack": {
+      "calls": 108,
+      "kernel_sum_us": 840,
+      "host_us": 7607
+    },
+    "C.fa.core": {
+      "calls": 36,
+      "kernel_sum_us": 707,
+      "host_us": 2785
+    },
+    "C.fa.output_unpack": {
+      "calls": 108,
+      "kernel_sum_us": 1314,
+      "host_us": 12096
+    },
+    "C.vote.softmax1": {
+      "calls": 4,
+      "kernel_sum_us": 79,
+      "host_us": 448
+    },
+    "C.vote.reduce1": {
+      "calls": 4,
+      "kernel_sum_us": 26,
+      "host_us": 227
+    },
+    "C.vote.softmax2": {
+      "calls": 4,
+      "kernel_sum_us": 76,
+      "host_us": 413
+    },
+    "C.vote.reduce2": {
+      "calls": 8,
+      "kernel_sum_us": 65,
+      "host_us": 410
+    }
+  },
+  "observed_gpu_kernels": {
+    "_partial_max_0d1d2d3d": 12,
+    "_finish_max_0d1d2d3d4d5d6d7d": 12,
+    "_restore_unique_0d1d2d3": 3,
+    "_restore_unique_0d1d2d3d": 13,
+    "void flash_fwd_kernel<Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<64, 128, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false>(Flash_fwd_params)": 36
+  },
+  "fa_calls": 288,
+  "wall_ms": [
+    83.530134,
+    82.716489,
+    84.347563,
+    83.119251,
+    82.724436,
+    81.684297,
+    80.967222,
+    82.314085,
+    82.110841,
+    82.408552,
+    82.643332,
+    70.297466,
+    54.30783,
+    52.838157,
+    50.154044,
+    47.547629
+  ],
+  "timing_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "allocator_base": 51392512,
+  "peak_allocated": 65268224,
+  "peak_reserved": 138412032,
+  "serial": true,
+  "checkpoint_sha256": "917c36af9a6fe4908e9d50f8bbf73786051738651aae444fac74418fa7e7cf96"
+}

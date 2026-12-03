@@ -1,0 +1,6 @@
+track,scan,frame,direction,same_pool,same_candidate_boxes,base_slot,base_n,base_own,base_other,base_trust,base_iou,base_wrong,base_identity_bad_write,arm_slot,arm_n,arm_own,arm_other,arm_trust,arm_iou,arm_wrong,arm_identity_bad_write
+0019/63,693,140,remove,False,False,0,74,0,26,0.9360079169273376,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0019/63,697,144,remove,False,False,0,93,0,26,0.8494550585746765,0.0,True,True,1,0,0,0,0.0,0.0,False,False
+0019/63,700,147,remove,False,False,0,104,0,29,0.8914941549301147,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0019/63,706,153,remove,False,False,0,74,0,22,0.9826565980911255,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0020/122,635,53,remove,True,True,3,9,7,0,0.9890327453613281,0.6805914167868095,False,False,1,0,0,0,0.0,0.7151120119639863,False,False

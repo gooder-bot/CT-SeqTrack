@@ -15,7 +15,7 @@ from .geometry import anchor_yaw, rotate_xy, transform_boxes
 from .history_context import history_descriptor
 from .input_checks import positive_finite_size, finite_times
 from .local_observation import LocalObservationReader
-from .attention import ValidityMask
+from .attention import ValidityMask, use_eval_restore
 
 
 def _masked_source(value: Tensor, valid: Tensor, name: str) -> Tensor:
@@ -52,6 +52,7 @@ class SharedHypothesisDecoder(nn.Module):
         super().__init__()
         self.execution_profile = 'legacy'
         self.compact_attention_masks = False
+        self.eval_fa2_restore = False
         self.query_context = bool(query_context)
         self.initial_context = bool(initial_context)
         self.local_observation = bool(local_observation)
@@ -149,7 +150,7 @@ class SharedHypothesisDecoder(nn.Module):
 
     def _attention_mask(self, query_valid, key_valid):
         if self.compact_attention_masks:
-            return ValidityMask.from_valid(query_valid, key_valid)
+            return ValidityMask.from_valid(query_valid, key_valid, record_query_slots=use_eval_restore(self))
         return query_valid[:, :, None] & key_valid[:, None, :]
 
     def encode_sources(self, observation: ObservationFeatures, history_valid: Tensor):

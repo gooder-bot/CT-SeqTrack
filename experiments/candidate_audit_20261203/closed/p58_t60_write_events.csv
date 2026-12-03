@@ -1,0 +1,15 @@
+track,scan,frame,direction,same_pool,same_candidate_boxes,base_slot,base_n,base_own,base_other,base_trust,base_iou,base_wrong,base_identity_bad_write,arm_slot,arm_n,arm_own,arm_other,arm_trust,arm_iou,arm_wrong,arm_identity_bad_write
+0019/63,567,14,remove,True,True,0,7,7,0,0.5414106249809265,0.2814678669123677,True,False,0,7,7,0,0.5414106249809265,0.2814678669123677,False,False
+0019/63,569,16,remove,True,False,0,10,10,0,0.9111992716789246,0.1914171213651455,True,False,1,0,0,0,0.0,0.10047988407319293,False,False
+0019/63,571,18,remove,False,False,0,14,8,0,0.8516994714736938,0.14253141849925796,True,False,0,7,4,0,0.35208049416542053,0.09122649250598176,False,False
+0019/63,642,89,add,False,False,0,54,20,12,0.35302025079727173,0.26689045339607936,False,False,0,51,8,32,0.769625723361969,0.32006242761157794,True,True
+0019/63,659,106,remove,False,False,0,91,0,14,0.9942917823791504,0.0,True,True,1,0,0,0,0.0,0.0,False,False
+0019/63,662,109,remove,False,False,0,103,0,4,0.9843285083770752,0.0,True,True,1,0,0,0,0.0,0.0,False,False
+0019/63,683,130,remove,False,False,0,85,0,57,0.92146235704422,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0019/63,689,136,remove,False,False,3,58,0,26,0.9309638738632202,0.0,True,True,1,0,0,0,0.0,0.0,False,False
+0019/63,693,140,remove,False,False,0,74,0,26,0.9360079169273376,0.0,True,True,1,0,0,0,0.0,0.0,False,False
+0019/63,694,141,remove,False,False,0,78,0,23,0.8933979868888855,0.0,True,True,0,51,0,16,0.589905858039856,0.0,False,False
+0019/63,700,147,remove,False,False,0,104,0,29,0.8914941549301147,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0019/63,702,149,remove,False,False,0,60,0,26,0.9614882469177246,0.0,True,True,0,11,0,0,0.5396098494529724,0.0,False,False
+0019/63,709,156,remove,False,False,0,55,0,26,0.9673995971679688,0.0,True,True,2,0,0,0,0.0,0.0,False,False
+0019/63,710,157,remove,False,False,0,62,0,32,0.9643415808677673,0.0,True,True,2,0,0,0,0.0,0.0,False,False

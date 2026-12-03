@@ -1,0 +1,53 @@
+{
+  "donor_sha256": "2066c290fc586626c58b612592c75889a3226031bcfc9a0abe5393d099afe30a",
+  "donor_epoch": 52,
+  "eval_epoch": 53,
+  "completed_updates": 50,
+  "source_sha256": "263f05e72a39b442aaa3ebd6fee809fc17c8e5b3089b2d665fef6c3e58b5024b",
+  "physical_gpu": "0",
+  "evaluation_settings_without_weight_path_sha256": "2f35c29043202e4749aad670878fac3d92663a82585a6b29644b3d626906a222",
+  "test_input_sha256": "83596e594462d2d33301ce7afac6ff80ece1f272bf8978c6dd85c1247ec6d76e",
+  "initialization_frames": 120,
+  "prediction_frames": 6304,
+  "state_dict_entries": 442,
+  "all_updated_state_equal": true,
+  "updated_state_sha256": [
+    "e46ecaa97699e3e598e815d3128b2328fcbbbceed5e903c4f85b435f04474328",
+    "e46ecaa97699e3e598e815d3128b2328fcbbbceed5e903c4f85b435f04474328"
+  ],
+  "updated_model_files": [
+    "/home/lishengjie/study/lcyu/experiments/v41_checkpoints_20261203_mSd3Ty/results/train/k0_e52/original/updated.pt",
+    "/home/lishengjie/study/lcyu/experiments/v41_checkpoints_20261203_mSd3Ty/results/train/k0_e52/foreach/updated.pt"
+  ],
+  "gate_state_equal": true,
+  "bn_state_equal": true,
+  "gate_fitted": {
+    "tracker.local_gate.fitted": true,
+    "tracker.support_center.active.fitted": true,
+    "tracker.support_center.pending.fitted": true
+  },
+  "independently_scored": [
+    "original",
+    "foreach"
+  ],
+  "frame_bytes_sha256": [
+    "ee54b4e00041a18c78b830659f84cbbcaf0803f91e9db496bc75f05d0866322b",
+    "ee54b4e00041a18c78b830659f84cbbcaf0803f91e9db496bc75f05d0866322b"
+  ],
+  "changed_fields": {},
+  "first_difference": {},
+  "score_original": {
+    "success": 68.39819439767442,
+    "precision": 80.34869222463935,
+    "over10m_frames": 521
+  },
+  "score_foreach": {
+    "success": 68.39819439767442,
+    "precision": 80.34869222463935,
+    "over10m_frames": 521
+  },
+  "delta_pp": {
+    "success": 0.0,
+    "precision": 0.0
+  }
+}

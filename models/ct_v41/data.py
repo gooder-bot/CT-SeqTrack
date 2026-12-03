@@ -646,6 +646,10 @@ class _HistoryCrop:
     gt10: bool
 
 
+# 每代最多保留一个辅助批的只读原云。事务内新旧两代最多 128 MiB。
+_AUX_RAW_GENERATION_BYTES = 64 * 1024**2
+
+
 class BatchBuilder:
     """唯一状态所有者；prepare -> commit 是一次事务。"""
     def __init__(self, config):
@@ -666,6 +670,9 @@ class BatchBuilder:
         self._history_pools = {}
         self._next_history_pools = {}
         self._sparse_scans = OrderedDict()
+        self._aux_previous_raw = {}
+        self._aux_pending_raw = {}
+        self._aux_pending_bytes = 0
 
     def __getstate__(self):
         # 原始世界坐标点池只在本进程中复用，既不是跟踪状态也不是恢复数据。
@@ -673,6 +680,9 @@ class BatchBuilder:
         state.pop('_history_pools', None)
         state.pop('_next_history_pools', None)
         state.pop('_sparse_scans', None)
+        state.pop('_aux_previous_raw', None)
+        state.pop('_aux_pending_raw', None)
+        state.pop('_aux_pending_bytes', None)
         return state
 
     def __setstate__(self, state):
@@ -680,6 +690,9 @@ class BatchBuilder:
         self._history_pools = {}
         self._next_history_pools = {}
         self._sparse_scans = OrderedDict()
+        self._aux_previous_raw = {}
+        self._aux_pending_raw = {}
+        self._aux_pending_bytes = 0
 
     def _start_materialization_cache(self):
         self._next_history_pools.clear()
@@ -691,6 +704,27 @@ class BatchBuilder:
         self._raw_memo = None
         self._coverage_cache = {}
         self._next_history_pools.clear()
+        self._aux_pending_raw.clear()
+        self._aux_pending_bytes = 0
+
+    @staticmethod
+    def _aux_raw_key(frame):
+        ref = frame.get('_v41_raw_ref')
+        if ref is None or frame.get('v41_data_role') != 'auxiliary' or 'pc' in frame:
+            return None
+        # 只有内部 KITTI 文件引用保证跨批不变；其他数据源仍逐次取点。
+        from datasets.kitti_v41 import KITTIRawFrame
+        return (ref, frame.get('input_metadata_sha256')) if isinstance(ref, KITTIRawFrame) else None
+
+    def _retain_aux_current_raw(self, frame, xyz, ids):
+        key = self._aux_raw_key(frame)
+        if key is None or xyz.flags.writeable or ids.flags.writeable or key in self._aux_pending_raw:
+            return
+        budget = min(_AUX_RAW_GENERATION_BYTES, key[0].cache_bytes // 2)
+        size = xyz.nbytes + ids.nbytes
+        if budget > 0 and self._aux_pending_bytes + size <= budget:
+            self._aux_pending_raw[key] = (xyz, ids)
+            self._aux_pending_bytes += size
 
     def _points(self, frame):
         return self._raw_memo.points(frame) if self._raw_memo is not None else point_arrays(frame)
@@ -734,8 +768,15 @@ class BatchBuilder:
                 if retain is not None:
                     retain[index] = cached
                 return cached.xyz, cached.ids, None, cached.gt10
-        xyz, ids, used = self._view(frame, [box], size, scale=scale, offset=offset,
-                                    normal_train=normal_train)
+        raw = None
+        if self._aux_previous_raw and not normal_train:
+            raw = self._aux_previous_raw.get(self._aux_raw_key(frame))
+        if raw is None:
+            xyz, ids, used = self._view(frame, [box], size, scale=scale, offset=offset,
+                                        normal_train=normal_train)
+        else:
+            xyz, ids = raw
+            used = False
         indices = np.flatnonzero(inside_box(xyz, box, size, scale=scale, offset=offset))
         if signature is not None and retain is not None:
             # 复制有序未抽样子集；不保留整云、GT10 数组或其视图的引用。
@@ -767,6 +808,7 @@ class BatchBuilder:
         self.states.clear()
         self._history_pools.clear()
         self._sparse_scans.clear()
+        self._aux_previous_raw.clear()
         self._pending = None
         self.clear_materialization_cache()
 
@@ -1027,6 +1069,8 @@ class BatchBuilder:
                 rois = [crop_box] if search_plan.backup_box is None else [crop_box, search_plan.backup_box]
                 xyz, ids, used = self._view(frame, rois, state.size, scale=scale, offset=offset,
                                             normal_train=main_training)
+                if r.branch == 5 and not r.ends_window:
+                    self._retain_aux_current_raw(frame, xyz, ids)
                 search_sample = sample_search_points(xyz, ids, search_plan, state.size,
                     count=n, main_quota=search_plan.main_quota, backup_quota=search_plan.backup_quota,
                     seed=stable_seed(option(self.config, 'seed', 42), r.epoch,
@@ -1556,5 +1600,7 @@ class BatchBuilder:
                 self._history_pools[key] = self._next_history_pools[key]
             else:
                 self._history_pools.pop(key, None)
+        if self._aux_pending_raw or self._aux_previous_raw:
+            self._aux_previous_raw, self._aux_pending_raw = self._aux_pending_raw, self._aux_previous_raw
         self._pending = None
         return records

@@ -9,7 +9,7 @@ from .input_checks import input_check_scope
 from .observation import B0Observation, foreground_containment_offset
 from .decoder import SharedHypothesisDecoder
 from .prior import PhysicalTimePrior, empty_prior
-from .attention import configure_attention_modules
+from .attention import configure_attention_modules, native_attention_restore
 from .multistep import FutureMotionHead, compute_multistep_loss
 from .base_losses import compute_losses as base_losses
 from .config import normalize_config, recipe_scope
@@ -146,7 +146,8 @@ class JointTracker(nn.Module):
         if self.execution_profile != 'optimized_fp32':
             raise ValueError('v41 dense backbone/projections require optimized_fp32; BF16 is attention-core only')
         self.observation.execution_profile = self.decoder.execution_profile = self.execution_profile
-        configure_attention_modules(self.decoder, backend=self.config.v41_attention_backend)
+        configure_attention_modules(self.decoder, backend=self.config.v41_attention_backend,
+                                    eval_fa2_restore=self.config.v41_eval_fa2_restore)
         with torch.random.fork_rng(devices=[]):
             self.verifier = FinalBoxVerifier(self.config.time_scale) if self.enable_b3 else None
         use_local = bool(self.config.get('v41_local_vote', False))
@@ -287,7 +288,7 @@ class JointTracker(nn.Module):
                 for root in upstream:
                     if root is not None:
                         root.eval()
-                with torch.no_grad():
+                with torch.no_grad(), native_attention_restore():
                     prior = self.prior(prepared)
                     observation = self.observation(prepared)
                     pool = build_current_pool(observation, prepared)

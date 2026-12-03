@@ -1,0 +1,420 @@
+{
+  "stream": {
+    "original": {
+      "scores": {
+        "success": 41.62009536586569,
+        "precision": 50.02378104509305,
+        "initialization_frames": 8,
+        "prediction_frames": 833
+      },
+      "trace_sha256": "69e20c3b822d8758da60750cc7d61a29ca1761c21d400d7bcc168a13ebc2a613",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    },
+    "scatter": {
+      "scores": {
+        "success": 41.62009536586569,
+        "precision": 50.02378104509305,
+        "initialization_frames": 8,
+        "prediction_frames": 833
+      },
+      "trace_sha256": "69e20c3b822d8758da60750cc7d61a29ca1761c21d400d7bcc168a13ebc2a613",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "restore": {
+        "calls": 7479,
+        "failed": 0
+      },
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    }
+  },
+  "panel": {
+    "original": {
+      "scores": {
+        "success": 41.64982186419962,
+        "precision": 49.99108190042511,
+        "initialization_frames": 8,
+        "prediction_frames": 833
+      },
+      "trace_sha256": "2a92a8569f551b115928e0984d8b0edfdccd73a07523e4cf5dc30a932ddf9d13",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    },
+    "folded": {
+      "scores": {
+        "success": 41.70332957838754,
+        "precision": 50.02675370272254,
+        "initialization_frames": 8,
+        "prediction_frames": 833
+      },
+      "trace_sha256": "d54d0dfe08a7f2ace6686e8e4c00c014b8da23a9d6f31ff204be21442b390eda",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "trace_and_scores_equal_to_reference": false,
+      "delta_vs_original_pp": {
+        "success": 0.05350771418791567,
+        "precision": 0.03567180229742917
+      }
+    },
+    "scatter": {
+      "scores": {
+        "success": 41.64982186419962,
+        "precision": 49.99108190042511,
+        "initialization_frames": 8,
+        "prediction_frames": 833
+      },
+      "trace_sha256": "2a92a8569f551b115928e0984d8b0edfdccd73a07523e4cf5dc30a932ddf9d13",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "restore": {
+        "calls": 2169,
+        "failed": 0
+      },
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    }
+  },
+  "full": {
+    "original": {
+      "scores": {
+        "success": 72.78019934779573,
+        "precision": 86.21575323572547,
+        "initialization_frames": 120,
+        "prediction_frames": 6304
+      },
+      "trace_sha256": "27039ebc6fea66c3dba7e6a6afc48446c7cd1e4346f1a09b807c03217645fed3",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    },
+    "folded": {
+      "scores": {
+        "success": 72.78175600960962,
+        "precision": 86.21886655973017,
+        "initialization_frames": 120,
+        "prediction_frames": 6304
+      },
+      "trace_sha256": "55629340d749e0a36d3f7c28d92f8613929e4d16f93932ef653b39acc8ddcf1b",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "trace_and_scores_equal_to_reference": false,
+      "delta_vs_original_pp": {
+        "success": 0.0015566618138933563,
+        "precision": 0.0031133240047012123
+      }
+    },
+    "scatter": {
+      "scores": {
+        "success": 72.78019934779573,
+        "precision": 86.21575323572547,
+        "initialization_frames": 120,
+        "prediction_frames": 6304
+      },
+      "trace_sha256": "27039ebc6fea66c3dba7e6a6afc48446c7cd1e4346f1a09b807c03217645fed3",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "restore": {
+        "calls": 6102,
+        "failed": 0
+      },
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0,
+        "precision": 0.0
+      }
+    },
+    "both": {
+      "scores": {
+        "success": 72.78175600960962,
+        "precision": 86.21886655973017,
+        "initialization_frames": 120,
+        "prediction_frames": 6304
+      },
+      "trace_sha256": "55629340d749e0a36d3f7c28d92f8613929e4d16f93932ef653b39acc8ddcf1b",
+      "fields": [
+        "track",
+        "step",
+        "scan",
+        "selected",
+        "template",
+        "k0_switch",
+        "local_wins",
+        "support_ids",
+        "eligible",
+        "supported",
+        "velocity_valid",
+        "velocity_updated",
+        "search_reason",
+        "untrusted_count",
+        "propagations",
+        "accepted",
+        "trusted",
+        "velocity",
+        "crop_ids",
+        "success",
+        "precision",
+        "distance",
+        "iou",
+        "diagnostic_accepted_box_world",
+        "diagnostic_search_main_box_world",
+        "diagnostic_search_backup_box_world",
+        "diagnostic_search_backup_active",
+        "diagnostic_current_support"
+      ],
+      "restore": {
+        "calls": 6102,
+        "failed": 0
+      },
+      "trace_and_scores_equal_to_reference": true,
+      "delta_vs_original_pp": {
+        "success": 0.0015566618138933563,
+        "precision": 0.0031133240047012123
+      }
+    }
+  }
+}

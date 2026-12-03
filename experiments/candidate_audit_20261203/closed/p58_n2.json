@@ -1,0 +1,168 @@
+{
+  "run": "p58_n2",
+  "base_s": 59.64545478287971,
+  "base_p": 72.52727252831964,
+  "arm_s": 59.64545478287971,
+  "arm_p": 72.52727252831964,
+  "dS": 0.0,
+  "dP": 0.0,
+  "rescue": 0,
+  "hurt": 0,
+  "add_write": 0,
+  "remove_write": 0,
+  "largest_abs_track": "0019/42",
+  "leave_largest": {
+    "dS": 0.0,
+    "dP": 0.0
+  },
+  "base": {
+    "write": 772,
+    "geom_bad_write": 184,
+    "identity_bad_write": 141,
+    "wrong": 218,
+    "mixed_neighbor": 101,
+    "pure_non_target": 90,
+    "majority_neighbor": 11,
+    "sparse_write": 0,
+    "severe": 59,
+    "switched": 4,
+    "backup": 45,
+    "no_good_generated": 203,
+    "good_generated_blocked": 0,
+    "good_available_bad_selected": 7,
+    "bad_output_no_write": 26,
+    "recovery_position_without_velocity": 20,
+    "write_support": 70897,
+    "write_own": 52866,
+    "write_other": 3208,
+    "write_unattributed": 14823,
+    "drift_episodes": 4,
+    "drift_episode_frames": 123,
+    "longest_drift": 83,
+    "lost_episodes": 5,
+    "recovered": 2,
+    "recovery_censored": 3,
+    "recovered_mean_frames": 10.0,
+    "severe_lost_episodes": 3,
+    "severe_recovered": 1,
+    "severe_recovery_censored": 2,
+    "severe_recovered_mean_frames": 7.0,
+    "cold_two_point_first_bridge": [],
+    "reanchor_exit": {
+      "reanchored_without_velocity": 20,
+      "next_main_only": 19,
+      "next_main_missed_available_target": 1,
+      "tail_censored": 1
+    }
+  },
+  "arm": {
+    "write": 772,
+    "geom_bad_write": 184,
+    "identity_bad_write": 141,
+    "wrong": 218,
+    "mixed_neighbor": 101,
+    "pure_non_target": 90,
+    "majority_neighbor": 11,
+    "sparse_write": 0,
+    "severe": 59,
+    "switched": 4,
+    "backup": 45,
+    "no_good_generated": 203,
+    "good_generated_blocked": 0,
+    "good_available_bad_selected": 7,
+    "bad_output_no_write": 26,
+    "recovery_position_without_velocity": 20,
+    "write_support": 70897,
+    "write_own": 52866,
+    "write_other": 3208,
+    "write_unattributed": 14823,
+    "drift_episodes": 4,
+    "drift_episode_frames": 123,
+    "longest_drift": 83,
+    "lost_episodes": 5,
+    "recovered": 2,
+    "recovery_censored": 3,
+    "recovered_mean_frames": 10.0,
+    "severe_lost_episodes": 3,
+    "severe_recovered": 1,
+    "severe_recovery_censored": 2,
+    "severe_recovered_mean_frames": 7.0,
+    "cold_two_point_first_bridge": [],
+    "reanchor_exit": {
+      "reanchored_without_velocity": 20,
+      "next_main_only": 19,
+      "next_main_missed_available_target": 1,
+      "tail_censored": 1
+    }
+  },
+  "changed": {
+    "strong": 2,
+    "spt_hash": 4,
+    "gain": 4
+  },
+  "first": {
+    "strong": {
+      "track": "0020/106",
+      "scan": 429,
+      "frame": 12,
+      "same_pool": true,
+      "same_boxes": true,
+      "native_n": 2,
+      "arm_n": 2,
+      "native_T": 0.013451413251459599,
+      "arm_T": 0.013451413251459599,
+      "native_write": false,
+      "arm_write": false
+    },
+    "spt_hash": {
+      "track": "0020/106",
+      "scan": 430,
+      "frame": 13,
+      "same_pool": true,
+      "same_boxes": true,
+      "native_n": 0,
+      "arm_n": 0,
+      "native_T": 4.860582976107253e-06,
+      "arm_T": 6.398099230864318e-06,
+      "native_write": false,
+      "arm_write": false
+    },
+    "gain": {
+      "track": "0020/106",
+      "scan": 430,
+      "frame": 13,
+      "same_pool": true,
+      "same_boxes": true,
+      "native_n": 0,
+      "arm_n": 0,
+      "native_T": 4.860582976107253e-06,
+      "arm_T": 6.398099230864318e-06,
+      "native_write": false,
+      "arm_write": false
+    }
+  },
+  "time": {
+    "loop_wall_s": [
+      57.151024297927506,
+      48.36690109898336
+    ],
+    "fetch_forward_commit_s": [
+      54.53929978737142,
+      45.544541021459736
+    ]
+  },
+  "paired_recovery_severe_to_three": {
+    "native_episodes": 3,
+    "both_recovered": 1,
+    "mean_wait_delta_frames": 0.0,
+    "only_native": 0,
+    "only_arm": 0
+  },
+  "paired_recovery_three_to_three": {
+    "native_episodes": 5,
+    "both_recovered": 2,
+    "mean_wait_delta_frames": 0.0,
+    "only_native": 0,
+    "only_arm": 0
+  }
+}

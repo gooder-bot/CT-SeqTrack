@@ -1,0 +1,398 @@
+{
+  "cases": {
+    "normal": {
+      "differences": {
+        "seg_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "foreground": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "coarse": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source_valid": {
+          "n_changed": 0
+        },
+        "q0": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidates": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidate_valid": {
+          "n_changed": 0
+        },
+        "accepted": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "selected": {
+          "n_changed": 0
+        },
+        "support_mask": {
+          "n_changed": 0
+        },
+        "eligible": {
+          "n_changed": 0
+        },
+        "shape_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "template_ready": {
+          "n_changed": 0
+        },
+        "gain": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        }
+      },
+      "calls": {
+        "calls": 9,
+        "failed": 0
+      }
+    },
+    "sparse": {
+      "differences": {
+        "seg_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "foreground": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "coarse": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source_valid": {
+          "n_changed": 0
+        },
+        "q0": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidates": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidate_valid": {
+          "n_changed": 0
+        },
+        "accepted": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "selected": {
+          "n_changed": 0
+        },
+        "support_mask": {
+          "n_changed": 0
+        },
+        "eligible": {
+          "n_changed": 0
+        },
+        "shape_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "template_ready": {
+          "n_changed": 0
+        },
+        "gain": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        }
+      },
+      "calls": {
+        "calls": 9,
+        "failed": 0
+      }
+    },
+    "one": {
+      "differences": {
+        "seg_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "foreground": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "coarse": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source_valid": {
+          "n_changed": 0
+        },
+        "q0": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidates": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidate_valid": {
+          "n_changed": 0
+        },
+        "accepted": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "selected": {
+          "n_changed": 0
+        },
+        "support_mask": {
+          "n_changed": 0
+        },
+        "eligible": {
+          "n_changed": 0
+        },
+        "shape_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "template_ready": {
+          "n_changed": 0
+        },
+        "gain": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        }
+      },
+      "calls": {
+        "calls": 9,
+        "failed": 0
+      }
+    },
+    "empty": {
+      "differences": {
+        "seg_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "foreground": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "coarse": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "source_valid": {
+          "n_changed": 0
+        },
+        "q0": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidates": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "candidate_valid": {
+          "n_changed": 0
+        },
+        "accepted": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "selected": {
+          "n_changed": 0
+        },
+        "support_mask": {
+          "n_changed": 0
+        },
+        "eligible": {
+          "n_changed": 0
+        },
+        "shape_logits": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        },
+        "template_ready": {
+          "n_changed": 0
+        },
+        "gain": {
+          "max_abs": 0.0,
+          "n_changed": 0,
+          "n_outside": 0
+        }
+      },
+      "calls": {
+        "calls": 0,
+        "failed": 0
+      }
+    }
+  },
+  "module": {
+    "shapes": [
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        86,
+        4,
+        64
+      ],
+      [
+        32,
+        4,
+        64
+      ],
+      [
+        32,
+        4,
+        64
+      ],
+      [
+        32,
+        4,
+        64
+      ]
+    ],
+    "bitwise_equal": true,
+    "blocks": [
+      {
+        "arm": "base",
+        "ms_per_set": 1.2576117,
+        "peak": 58538496
+      },
+      {
+        "arm": "scatter",
+        "ms_per_set": 0.5231898285714286,
+        "peak": 57911296
+      },
+      {
+        "arm": "scatter",
+        "ms_per_set": 0.5353193857142857,
+        "peak": 57911296
+      },
+      {
+        "arm": "base",
+        "ms_per_set": 1.2697128142857144,
+        "peak": 58538496
+      }
+    ]
+  },
+  "first_calls": [
+    {
+      "ms": 2307.055667,
+      "process_cache_key_delta": 1
+    },
+    {
+      "ms": 0.228189,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.1908,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.18041,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.171862,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.110935,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.144619,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.111725,
+      "process_cache_key_delta": 0
+    },
+    {
+      "ms": 0.108287,
+      "process_cache_key_delta": 0
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+--- a/models/ct_v41/attention.py
++++ b/models/ct_v41/attention.py
+@@ -123,6 +123,38 @@
+         from torch.nn.attention import SDPBackend, sdpa_kernel
+         return sdpa_kernel(backends=[SDPBackend.MATH])
+     return torch.backends.cuda.sdp_kernel(enable_flash=False, enable_math=True, enable_mem_efficient=False)
++
++
++def _experimental_restore(result, validity, q, counters):
++    import subprocess
++    from .packed_points import _point_backend
++    indices = validity.query_indices
++    provenance = getattr(validity, '_scatter_indices', None)
++    # The existing kernel accepts only in-range unique rows. A user-built or
++    # modified ValidityMask must retain native index_copy's error semantics.
++    if (provenance is None or indices is not provenance[0] or indices._version != provenance[1]
++            or q.shape[0] * q.shape[2] != provenance[2] or result.device != indices.device
++            or result.dtype != torch.bfloat16 or not result.is_contiguous()
++            or result.shape != (indices.numel(), 4, 64) or provenance[2] * 256 >= 2**31):
++        return None
++    backend = _point_backend(result.device)
++    if backend is None:
++        return None
++    if counters['failed']:
++        return None
++    out = torch.zeros((q.shape[0], q.shape[2], 4, 64), device=result.device, dtype=torch.float32)
++    rows = result.view(-1, 256)
++    grid = ((rows.numel() + 255) // 256,)
++    # One Triton program per valid row, preserving the unique original slot.
++    with torch.cuda.device(result.device):
++        try:
++            backend._restore_unique[grid](rows, indices, out, rows.numel(), 256, *rows.stride(), 256)
++        except (backend.CompilationError, backend.OutOfResources, OSError, subprocess.SubprocessError):
++            # Experimental specialization failure is local; B0's fast-path availability is untouched.
++            counters['failed'] += 1
++            return None
++    counters['calls'] += 1
++    return out.transpose(1, 2)
+ 
+ 
+ class EfficientAttention(nn.Module):
+@@ -202,6 +234,11 @@
+                        deterministic=True, return_attn_probs=False)
+         self.kernel_calls += 1
+         self.last_kernel_dtype = str(result.dtype)
++        counters = getattr(self, 'eval_restore_counts', None)
++        if counters is not None and not self.training and not torch.is_grad_enabled():
++            restored = _experimental_restore(result, validity, q, counters)
++            if restored is not None:
++                return restored, None
+         result = result.float()
+         output = result.new_zeros((q.shape[0] * q.shape[2], 4, 64))
+         output = output.index_copy(0, validity.query_indices, result)
+--- a/models/ct_v41/decoder.py
++++ b/models/ct_v41/decoder.py
+@@ -149,7 +149,12 @@
+ 
+     def _attention_mask(self, query_valid, key_valid):
+         if self.compact_attention_masks:
+-            return ValidityMask.from_valid(query_valid, key_valid)
++            validity = ValidityMask.from_valid(query_valid, key_valid)
++            if getattr(self, 'eval_fa2_restore', False) and not self.training and not torch.is_grad_enabled():
++                indices = validity.query_indices
++                if type(indices) is torch.Tensor and not indices.is_inference():
++                    validity._scatter_indices = (indices, indices._version, query_valid.numel())
++            return validity
+         return query_valid[:, :, None] & key_valid[:, None, :]
+ 
+     def encode_sources(self, observation: ObservationFeatures, history_valid: Tensor):

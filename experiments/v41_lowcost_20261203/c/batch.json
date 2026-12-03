@@ -1,0 +1,103 @@
+{
+  "stages": {
+    "C.prepare_to_commit": {
+      "calls": 4,
+      "kernel_sum_us": 123332,
+      "host_us": 575543
+    },
+    "C.mini.weights": {
+      "calls": 4,
+      "kernel_sum_us": 36,
+      "host_us": 364
+    },
+    "C.mini.mul_and_groupmax": {
+      "calls": 4,
+      "kernel_sum_us": 1106,
+      "host_us": 833
+    },
+    "C.fa.input_pack": {
+      "calls": 108,
+      "kernel_sum_us": 6524,
+      "host_us": 7717
+    },
+    "C.fa.core": {
+      "calls": 36,
+      "kernel_sum_us": 1592,
+      "host_us": 2925
+    },
+    "C.fa.output_unpack": {
+      "calls": 108,
+      "kernel_sum_us": 4759,
+      "host_us": 11989
+    },
+    "C.vote.softmax1": {
+      "calls": 4,
+      "kernel_sum_us": 76,
+      "host_us": 479
+    },
+    "C.vote.reduce1": {
+      "calls": 4,
+      "kernel_sum_us": 52,
+      "host_us": 240
+    },
+    "C.vote.softmax2": {
+      "calls": 4,
+      "kernel_sum_us": 108,
+      "host_us": 436
+    },
+    "C.vote.reduce2": {
+      "calls": 8,
+      "kernel_sum_us": 112,
+      "host_us": 466
+    }
+  },
+  "observed_gpu_kernels": {
+    "_partial_max_0d1d2d3d": 12,
+    "_finish_max_0d1d2d3d4d5d6d7d": 12,
+    "_restore_unique_0d1d2d3": 3,
+    "_restore_unique_0d1d2d3d": 13,
+    "void flash_fwd_kernel<Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<64, 128, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false>(Flash_fwd_params)": 36
+  },
+  "fa_calls": 288,
+  "wall_ms": [
+    167.622542,
+    162.367957,
+    163.073857,
+    155.968215,
+    140.619677,
+    142.28445,
+    138.876215,
+    154.14895,
+    183.17318,
+    163.319313,
+    151.776864,
+    120.283601,
+    103.162693,
+    103.545827,
+    136.67521,
+    121.480317
+  ],
+  "timing_batch_sizes": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "allocator_base": 51392512,
+  "peak_allocated": 687228928,
+  "peak_reserved": 1436549120,
+  "serial": false,
+  "checkpoint_sha256": "917c36af9a6fe4908e9d50f8bbf73786051738651aae444fac74418fa7e7cf96"
+}

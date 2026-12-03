@@ -1,0 +1,32 @@
+{
+  "selection_rule": "first registered donor with any unrounded full-Test decrease",
+  "order": [
+    "round2_e59",
+    "k0_e52",
+    "k0_e58",
+    "six_e63"
+  ],
+  "declines": [
+    "round2_e59",
+    "k0_e58",
+    "six_e63"
+  ],
+  "repeat": "round2_e59",
+  "first": {
+    "success": 71.25700507298515,
+    "precision": 84.25902845340886,
+    "initializations": 120,
+    "predictions": 6304,
+    "fa_calls": 6102
+  },
+  "second": {
+    "success": 71.25700507298515,
+    "precision": 84.25902845340886,
+    "initializations": 120,
+    "predictions": 6304,
+    "fa_calls": 6102
+  },
+  "first_frames_sha256": "ec1239c6a9d60f0c0c9d6b82d95810b6f24c6fe7c69abeb6936a5b1b9f55b101",
+  "repeated_frames_sha256": "ec1239c6a9d60f0c0c9d6b82d95810b6f24c6fe7c69abeb6936a5b1b9f55b101",
+  "all_recorded_fields_and_scores_exact": true
+}

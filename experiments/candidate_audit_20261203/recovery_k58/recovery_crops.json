@@ -1,0 +1,13 @@
+{
+  "k58_native": {
+    "events": 118,
+    "olds_only_own_any": 2,
+    "olds_only_sampled_any": 69,
+    "main_budget_reduced": 14,
+    "own_increases": 3,
+    "own_decreases": 6,
+    "neighbor_increases": 4,
+    "zero_to_some_own": 2,
+    "some_to_zero_own": 0
+  }
+}

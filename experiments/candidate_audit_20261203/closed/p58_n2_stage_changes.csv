@@ -1,0 +1,7 @@
+track,scan,frame,pool,geom_hash,spt_hash,support_hash,rival,gain,pre_k0,switched,slot,published,strong,write,trusted_pos,velocity,velocity_update,backup,good
+0020/106,429,12,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False
+0020/106,430,13,False,False,True,False,False,True,False,False,False,False,False,False,False,False,False,False,False
+0020/106,431,14,False,False,True,False,False,True,False,False,False,False,False,False,False,False,False,False,False
+0020/106,432,15,False,False,True,False,False,True,False,False,False,False,False,False,False,False,False,False,False
+0020/126,41,41,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False
+0020/126,42,42,False,False,True,False,False,True,False,False,False,False,False,False,False,False,False,False,False

@@ -1,0 +1,9 @@
+group,n,dS,dP,rescue,hurt,geometry_write_change,identity_write_change
+all,817,0.0,0.0,0,0,0,0
+native_good,607,0.0,0.0,0,0,0,0
+sampled_target_gt5,676,0.0,0.0,0,0,0,0
+native_backup_active,45,0.0,0.0,0,0,0,0
+native_first_write_after_rejection,20,0.0,0.0,0,0,0,0
+sampled_target_1_5,39,0.0,0.0,0,0,0,0
+sampled_target_0,102,0.0,0.0,0,0,0,0
+neighbor_in_either_measurement_support_at_05,104,0.0,0.0,0,0,0,0

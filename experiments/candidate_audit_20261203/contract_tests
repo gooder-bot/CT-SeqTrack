@@ -1,0 +1,28 @@
+...........................                                              [100%]
+=============================== warnings summary ===============================
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/plugins/environments/xla.py:18
+  /home/lishengjie/miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/plugins/environments/xla.py:18: DeprecationWarning: `ModuleAvailableCache` is a special case of `RequirementCache`. Please use `RequirementCache(module=...)` instead.
+    from lightning_fabric.accelerators.tpu import _XLA_AVAILABLE, TPUAccelerator
+
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/__init__.py:36
+  /home/lishengjie/miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    __import__("pkg_resources").declare_namespace(__name__)
+
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/pkg_resources/__init__.py:3144
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/pkg_resources/__init__.py:3144
+  /home/lishengjie/miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/pkg_resources/__init__.py:3144: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/__init__.py:36
+  /home/lishengjie/miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('lightning_fabric')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+../../../../../miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/pytorch_lightning/__init__.py:36
+  /home/lishengjie/miniconda3/envs/ctseqtrack3d/lib/python3.9/site-packages/pytorch_lightning/__init__.py:36: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('pytorch_lightning')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 6 warnings in 8.73s

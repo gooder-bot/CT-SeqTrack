@@ -6,14 +6,35 @@ varlen 的有效长度有界但随 batch 变化；不承诺 CUDA allocator 不�
 """
 from __future__ import annotations
 
-from contextlib import nullcontext
-from dataclasses import dataclass
+from contextlib import contextmanager, nullcontext
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 from functools import lru_cache
 from types import MethodType
 
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
+
+from .packed_points import _point_backend
+
+
+_native_restore = ContextVar('v41_native_attention_restore', default=False)
+
+
+@contextmanager
+def native_attention_restore():
+    """训练内的辅助流和供体回放会临时 eval 上游，两者沿用原回填。"""
+    token = _native_restore.set(True)
+    try:
+        yield
+    finally:
+        _native_restore.reset(token)
+
+
+def use_eval_restore(module):
+    return (module.eval_fa2_restore and not module.training and not torch.is_grad_enabled()
+            and not _native_restore.get())
 
 
 @dataclass
@@ -26,6 +47,7 @@ class ValidityMask:
     cu_key: Tensor
     max_query: int
     max_key: int
+    _restore_indices: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def unsqueeze(self, dim):
         if dim != 1:
@@ -45,16 +67,22 @@ class ValidityMask:
         return cls._pack_valid(query, key)
 
     @classmethod
-    def from_valid(cls, query: Tensor, key: Tensor):
+    def from_valid(cls, query: Tensor, key: Tensor, *, record_query_slots=False):
         """内部调用已知为可分离的掩码；一侧为空时整行不会进入 FA2。"""
         if query.ndim != 2 or key.ndim != 2 or query.shape[0] != key.shape[0] or query.device != key.device:
             raise ValueError('attention validity expects query[B,L] and key[B,S] on one device')
         if query is key:
             valid = query.bool()
-            return cls._pack_valid(valid, valid)
-        query, key = query.bool(), key.bool()
-        active = query.any(-1, keepdim=True) & key.any(-1, keepdim=True)
-        return cls._pack_valid(query & active, key & active)
+            validity = cls._pack_valid(valid, valid)
+        else:
+            query, key = query.bool(), key.bool()
+            active = query.any(-1, keepdim=True) & key.any(-1, keepdim=True)
+            validity = cls._pack_valid(query & active, key & active)
+        indices = validity.query_indices
+        if record_query_slots and type(indices) is Tensor and not indices.is_inference():
+            # 只有内部 nonzero 生成的索引已知唯一且在界内，原地修改后失效。
+            validity._restore_indices = (indices, indices._version, query.numel())
+        return validity
 
     @classmethod
     def _pack_valid(cls, query, key):
@@ -126,7 +154,8 @@ def _math_backend(device):
 
 
 class EfficientAttention(nn.Module):
-    def __init__(self, temperature, attn_dropout=.1, *, backend='math', deterministic=True):
+    def __init__(self, temperature, attn_dropout=.1, *, backend='math', deterministic=True,
+                 eval_fa2_restore=True):
         super().__init__()
         if backend not in ('math', 'fa2_varlen'):
             raise ValueError('v41 attention backend must be math or fa2_varlen')
@@ -139,6 +168,19 @@ class EfficientAttention(nn.Module):
         self.last_backend = None
         self.kernel_calls = 0
         self.last_kernel_dtype = None
+        self.eval_fa2_restore = eval_fa2_restore
+        self.eval_restore_calls = 0
+
+    def _restore_output(self, result, validity, batch_size, query_length):
+        slots = batch_size * query_length
+        if use_eval_restore(self):
+            output = _try_eval_restore(result, validity, slots)
+            if output is not None:
+                self.eval_restore_calls += 1
+                return output.view(batch_size, query_length, 4, 64).transpose(1, 2)
+        result = result.float()
+        output = result.new_zeros((slots, 4, 64)).index_copy(0, validity.query_indices, result)
+        return output.view(batch_size, query_length, 4, 64).transpose(1, 2)
 
     def forward(self, q, k, v, mask=None, zero_invalid_rows=False):
         self.last_kernel_dtype = None
@@ -202,10 +244,25 @@ class EfficientAttention(nn.Module):
                        deterministic=True, return_attn_probs=False)
         self.kernel_calls += 1
         self.last_kernel_dtype = str(result.dtype)
-        result = result.float()
-        output = result.new_zeros((q.shape[0] * q.shape[2], 4, 64))
-        output = output.index_copy(0, validity.query_indices, result)
-        return output.reshape(q.shape[0], q.shape[2], 4, 64).transpose(1, 2), None
+        return self._restore_output(result, validity, len(q), q.shape[2]), None
+
+
+def _try_eval_restore(result, validity, slots):
+    """沿用既有唯一槽回填 kernel，直接将 BF16 行写入 FP32 输出。"""
+    indices, origin = validity.query_indices, validity._restore_indices
+    if (origin is None or indices is not origin[0] or indices._version != origin[1] or slots != origin[2]
+            or type(result) is not Tensor or not result.is_cuda or result.device != indices.device
+            or result.dtype != torch.bfloat16 or not result.is_contiguous() or result.is_neg()
+            or result.shape != (indices.numel(), 4, 64) or slots * 256 >= 2**31
+            or torch._C._are_functorch_transforms_active() or torch.autograd.forward_ad._current_level >= 0):
+        return None
+    backend = _point_backend(result.device)
+    if backend is None:
+        return None
+    # 本特化编译失败只回退 FA2 输出转换，保留 B0 已有的独立快路。
+    _, output = backend.try_launch(result.device, backend.restore_rows, result.view(-1, 256),
+                                   indices, slots, 0., torch.float32, component='FA2 output restore')
+    return output
 
 
 def _encoder_forward(self, src_seq, src_mask=None, return_attns=False, global_feature=False,
@@ -230,7 +287,7 @@ def _decoder_forward(self, trg_seq, trg_mask, enc_output, src_mask, return_attns
                            query_valid, zero_invalid_rows)
 
 
-def configure_attention_modules(decoder, *, backend='fa2_varlen', deterministic=True):
+def configure_attention_modules(decoder, *, backend='fa2_varlen', deterministic=True, eval_fa2_restore=True):
     from models.attn.SubLayers import MultiHeadAttention
     from models.attn.Models import Encoder, Decoder
     attention_count = 0
@@ -239,8 +296,8 @@ def configure_attention_modules(decoder, *, backend='fa2_varlen', deterministic=
             if (module.n_head, module.d_k, module.d_v) != (4, 64, 64):
                 raise ValueError('v41 decoder must retain its 4x64 head layout')
             old = module.attention
-            replacement = EfficientAttention(old.temperature, old.dropout.p,
-                                              backend=backend, deterministic=deterministic)
+            replacement = EfficientAttention(old.temperature, old.dropout.p, backend=backend,
+                                             deterministic=deterministic, eval_fa2_restore=eval_fa2_restore)
             replacement.train(old.training)
             module.attention = replacement
             attention_count += 1
@@ -251,4 +308,5 @@ def configure_attention_modules(decoder, *, backend='fa2_varlen', deterministic=
     if attention_count != 9:
         raise ValueError('v41 expects three local/global/cross layers each (nine attention cores)')
     decoder.compact_attention_masks = True
+    decoder.eval_fa2_restore = eval_fa2_restore and backend == 'fa2_varlen'
     return decoder

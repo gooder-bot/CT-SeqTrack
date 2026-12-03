@@ -48,7 +48,8 @@ def parse_config(argv=None):
     parser.add_argument('--full_diagnostic_epochs', nargs='*', type=int)
     parser.add_argument('--eval_split', choices=('test', 'dev'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
-    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry'):
+    for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry',
+                'v41_adam_foreach', 'v41_eval_fa2_restore'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--devices', type=int, help='single physical GPU ID; trainer_devices remains 1')
     parser.add_argument('--accelerator', choices=('auto', 'cpu', 'gpu'))
@@ -311,6 +312,8 @@ def _run(config, *, loaders=None, command_line=None):
                     cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'),
                     allocator=os.environ.get('PYTORCH_CUDA_ALLOC_CONF'),
                     flash_attention=fa_runtime,
+                    execution_options=dict(v41_adam_foreach=config.v41_adam_foreach,
+                                           v41_eval_fa2_restore=config.v41_eval_fa2_restore),
                     precision_policy='FP32 except BF16 QKV inside FA2 kernel',
                     calibration_required=False, source=source, registration_required=False,
                     run_type='engineering' if config.ct_engineering_check else 'formal',

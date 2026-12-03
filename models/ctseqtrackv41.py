@@ -303,7 +303,8 @@ class CTSEQTRACKV41(pl.LightningModule if pl is not None else nn.Module):
         if not parameters or len({id(p) for p in parameters}) != len(parameters):
             raise RuntimeError('v41 optimizer requires unique trainable parameters')
         optimizer = torch.optim.Adam(parameters, lr=self.config.lr, weight_decay=self.config.wd,
-                                     betas=(.5, .999), eps=1e-6, foreach=False, fused=False)
+                                     betas=(.5, .999), eps=1e-6,
+                                     foreach=self.config.v41_adam_foreach, fused=False)
         if self.config.lr_warmup_steps:
             scheduler = WarmupMultiStepLR(optimizer, warmup_steps=self.config.lr_warmup_steps,
                 milestones=self.config.lr_milestones, gamma=self.config.lr_decay_rate)
@@ -334,6 +335,17 @@ class CTSEQTRACKV41(pl.LightningModule if pl is not None else nn.Module):
             raise ValueError('v41 accepted transactions require one device and one Adam step per batch')
         if self.trainer.reload_dataloaders_every_n_epochs != 1:
             raise ValueError('v41 curriculum requires reload_dataloaders_every_n_epochs=1')
+
+    def on_train_start(self):
+        # 此时 Lightning 已恢复 optimizer。历史 param_groups 可覆盖构造时的后端开关，
+        # PL 2.0 还可能把原本由 CPU 维护的 Adam step 随两阶矩搬到 CUDA。
+        optimizer, = self.trainer.optimizers
+        for group in (optimizer.defaults, *optimizer.param_groups):
+            group['foreach'] = self.config.v41_adam_foreach
+            group['fused'] = False
+        for state in optimizer.state.values():
+            if 'step' in state:
+                state['step'] = state['step'].cpu()
 
     def on_train_epoch_start(self):
         epoch = int(self.current_epoch) + 1

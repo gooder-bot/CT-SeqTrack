@@ -1,0 +1,7 @@
+run,direction,h,events,censored,pos_pairs,pos_base,pos_arm,pos_delta,vel_err_pairs,vel_err_base,vel_err_arm,vel_err_delta,velocity_valid_pairs,velocity_valid_base,velocity_valid_arm,velocity_valid_delta,main_cov_pairs,main_cov_base,main_cov_arm,main_cov_delta,union_cov_pairs,union_cov_base,union_cov_arm,union_cov_delta,sampled_pairs,sampled_base,sampled_arm,sampled_delta,backup_pairs,backup_base,backup_arm,backup_delta,sample_backup_pairs,sample_backup_base,sample_backup_arm,sample_backup_delta,drift_pairs,drift_base,drift_arm,drift_delta,severe_pairs,severe_base,severe_arm,severe_delta,iou_pairs,iou_base,iou_arm,iou_delta
+p58_n2,add,1,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,
+p58_n2,add,3,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,
+p58_n2,add,5,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,
+p58_n2,remove,1,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,
+p58_n2,remove,3,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,
+p58_n2,remove,5,0,0,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,,0,,,

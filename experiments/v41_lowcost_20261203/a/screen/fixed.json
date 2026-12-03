@@ -1,0 +1,318 @@
+{
+  "normal": {
+    "points": 86,
+    "paths": {
+      "original": {
+        "packed_blocks": 5,
+        "GroupMax/ok": 3,
+        "UniqueRestore/ok": 4,
+        "fa2": 9
+      },
+      "folded": {
+        "packed_blocks": 5,
+        "GroupMax/ok": 3,
+        "UniqueRestore/ok": 4,
+        "fa2": 9
+      }
+    },
+    "diff": {
+      "seg_logits": {
+        "max_abs": 2.86102294921875e-06,
+        "n_changed": 147,
+        "n_outside": 0
+      },
+      "foreground": {
+        "max_abs": 2.2351741790771484e-07,
+        "n_changed": 71,
+        "n_outside": 0
+      },
+      "coarse": {
+        "max_abs": 5.662441253662109e-07,
+        "n_changed": 3,
+        "n_outside": 0
+      },
+      "source": {
+        "max_abs": 1.6689300537109375e-06,
+        "n_changed": 10026,
+        "n_outside": 0
+      },
+      "source_valid": {
+        "n_changed": 0
+      },
+      "q0": {
+        "max_abs": 2.54213809967041e-05,
+        "n_changed": 4,
+        "n_outside": 1
+      },
+      "candidates": {
+        "max_abs": 2.54213809967041e-05,
+        "n_changed": 8,
+        "n_outside": 1
+      },
+      "candidate_valid": {
+        "n_changed": 0
+      },
+      "accepted": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "selected": {
+        "n_changed": 0
+      },
+      "support_mask": {
+        "n_changed": 0
+      },
+      "eligible": {
+        "n_changed": 0
+      },
+      "shape_logits": {
+        "max_abs": 3.170967102050781e-05,
+        "n_changed": 1,
+        "n_outside": 0
+      },
+      "template_ready": {
+        "n_changed": 0
+      },
+      "gain": {
+        "max_abs": 2.3990857419553535e-06,
+        "n_changed": 1,
+        "n_outside": 0
+      }
+    }
+  },
+  "sparse": {
+    "points": 7,
+    "paths": {
+      "original": {
+        "packed_blocks": 5,
+        "GroupMax/ok": 3,
+        "UniqueRestore/ok": 4,
+        "fa2": 9
+      },
+      "folded": {
+        "packed_blocks": 5,
+        "GroupMax/ok": 3,
+        "UniqueRestore/ok": 4,
+        "fa2": 9
+      }
+    },
+    "diff": {
+      "seg_logits": {
+        "max_abs": 1.430511474609375e-06,
+        "n_changed": 13,
+        "n_outside": 0
+      },
+      "foreground": {
+        "max_abs": 6.402842700481415e-10,
+        "n_changed": 6,
+        "n_outside": 0
+      },
+      "coarse": {
+        "max_abs": 1.043081283569336e-07,
+        "n_changed": 1,
+        "n_outside": 0
+      },
+      "source": {
+        "max_abs": 1.1920928955078125e-06,
+        "n_changed": 802,
+        "n_outside": 0
+      },
+      "source_valid": {
+        "n_changed": 0
+      },
+      "q0": {
+        "max_abs": 2.92360782623291e-05,
+        "n_changed": 4,
+        "n_outside": 1
+      },
+      "candidates": {
+        "max_abs": 7.426738739013672e-05,
+        "n_changed": 8,
+        "n_outside": 1
+      },
+      "candidate_valid": {
+        "n_changed": 0
+      },
+      "accepted": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "selected": {
+        "n_changed": 0
+      },
+      "support_mask": {
+        "n_changed": 0
+      },
+      "eligible": {
+        "n_changed": 0
+      },
+      "shape_logits": {
+        "max_abs": 7.843971252441406e-05,
+        "n_changed": 1,
+        "n_outside": 0
+      },
+      "template_ready": {
+        "n_changed": 0
+      },
+      "gain": {
+        "max_abs": 1.5844528495789767e-05,
+        "n_changed": 1,
+        "n_outside": 0
+      }
+    }
+  },
+  "one": {
+    "points": 1,
+    "paths": {
+      "original": {
+        "fa2": 9
+      },
+      "folded": {
+        "fa2": 9
+      }
+    },
+    "diff": {
+      "seg_logits": {
+        "max_abs": 1.430511474609375e-06,
+        "n_changed": 2,
+        "n_outside": 0
+      },
+      "foreground": {
+        "max_abs": 5.4569682106375694e-12,
+        "n_changed": 1,
+        "n_outside": 0
+      },
+      "coarse": {
+        "max_abs": 1.1920928955078125e-07,
+        "n_changed": 3,
+        "n_outside": 0
+      },
+      "source": {
+        "max_abs": 1.0728836059570312e-06,
+        "n_changed": 122,
+        "n_outside": 0
+      },
+      "source_valid": {
+        "n_changed": 0
+      },
+      "q0": {
+        "max_abs": 4.7963112592697144e-08,
+        "n_changed": 2,
+        "n_outside": 0
+      },
+      "candidates": {
+        "max_abs": 4.76837158203125e-07,
+        "n_changed": 4,
+        "n_outside": 0
+      },
+      "candidate_valid": {
+        "n_changed": 0
+      },
+      "accepted": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "selected": {
+        "n_changed": 0
+      },
+      "support_mask": {
+        "n_changed": 0
+      },
+      "eligible": {
+        "n_changed": 0
+      },
+      "shape_logits": {
+        "max_abs": 1.3113021850585938e-06,
+        "n_changed": 1,
+        "n_outside": 0
+      },
+      "template_ready": {
+        "n_changed": 0
+      },
+      "gain": {
+        "max_abs": 4.17985783762731e-08,
+        "n_changed": 1,
+        "n_outside": 0
+      }
+    }
+  },
+  "empty": {
+    "points": 0,
+    "paths": {
+      "original": {
+        "fa2": 0
+      },
+      "folded": {
+        "fa2": 0
+      }
+    },
+    "diff": {
+      "seg_logits": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "foreground": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "coarse": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "source": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "source_valid": {
+        "n_changed": 0
+      },
+      "q0": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "candidates": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "candidate_valid": {
+        "n_changed": 0
+      },
+      "accepted": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "selected": {
+        "n_changed": 0
+      },
+      "support_mask": {
+        "n_changed": 0
+      },
+      "eligible": {
+        "n_changed": 0
+      },
+      "shape_logits": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      },
+      "template_ready": {
+        "n_changed": 0
+      },
+      "gain": {
+        "max_abs": 0.0,
+        "n_changed": 0,
+        "n_outside": 0
+      }
+    }
+  }
+}

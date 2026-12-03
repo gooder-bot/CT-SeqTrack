@@ -1,0 +1,323 @@
+{
+  "n2": {
+    "0020/106": {
+      "scan": 429,
+      "changed": {
+        "spt": false,
+        "support": false,
+        "winner": false,
+        "strong": true,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 12,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 2,
+      "native_T": 0.013451413251459599,
+      "native_write": false,
+      "alternative_write": false,
+      "native_strong": false,
+      "alternative_strong": true
+    },
+    "0020/126": {
+      "scan": 41,
+      "changed": {
+        "spt": false,
+        "support": false,
+        "winner": false,
+        "strong": true,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 41,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": false,
+      "native_support": 2,
+      "native_T": 0.4711886942386627,
+      "native_write": false,
+      "alternative_write": false,
+      "native_strong": false,
+      "alternative_strong": true
+    }
+  },
+  "t60": {
+    "0019/63": {
+      "scan": 567,
+      "changed": {
+        "spt": false,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": true
+      },
+      "slot": 0,
+      "batch_step": 14,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 7,
+      "native_T": 0.5414106249809265,
+      "native_write": true,
+      "alternative_write": false,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0019/42": {
+      "scan": 219,
+      "changed": {
+        "spt": true,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 25,
+      "same_pool": true,
+      "same_boxes": false,
+      "before_batch_feedback": false,
+      "native_support": 25,
+      "native_T": 0.9975500702857971,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/115": {
+      "scan": 574,
+      "changed": {
+        "spt": true,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 25,
+      "same_pool": true,
+      "same_boxes": false,
+      "before_batch_feedback": false,
+      "native_support": 84,
+      "native_T": 0.9992964267730713,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/122": {
+      "scan": 607,
+      "changed": {
+        "spt": true,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 25,
+      "same_pool": true,
+      "same_boxes": false,
+      "before_batch_feedback": false,
+      "native_support": 18,
+      "native_T": 0.9929335117340088,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/126": {
+      "scan": 25,
+      "changed": {
+        "spt": true,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 25,
+      "same_pool": true,
+      "same_boxes": false,
+      "before_batch_feedback": false,
+      "native_support": 16,
+      "native_T": 0.9931661486625671,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    }
+  },
+  "fg70": {
+    "0020/115": {
+      "scan": 550,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 1,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 9,
+      "native_T": 0.9539826512336731,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/78": {
+      "scan": 503,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 1,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 17,
+      "native_T": 0.93147873878479,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/122": {
+      "scan": 583,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 1,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 19,
+      "native_T": 0.994597315788269,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/126": {
+      "scan": 1,
+      "changed": {
+        "spt": true,
+        "support": false,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 1,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": true,
+      "native_support": 32,
+      "native_T": 0.9989657402038574,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/63": {
+      "scan": 457,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 2,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": false,
+      "native_support": 23,
+      "native_T": 0.9886230826377869,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0019/42": {
+      "scan": 201,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 7,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": false,
+      "native_support": 13,
+      "native_T": 0.9887487888336182,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0019/63": {
+      "scan": 563,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 10,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": false,
+      "native_support": 8,
+      "native_T": 0.2915838956832886,
+      "native_write": false,
+      "alternative_write": false,
+      "native_strong": true,
+      "alternative_strong": true
+    },
+    "0020/106": {
+      "scan": 432,
+      "changed": {
+        "spt": true,
+        "support": true,
+        "winner": false,
+        "strong": false,
+        "write": false
+      },
+      "slot": 0,
+      "batch_step": 15,
+      "same_pool": true,
+      "same_boxes": true,
+      "before_batch_feedback": false,
+      "native_support": 13,
+      "native_T": 0.9547394514083862,
+      "native_write": true,
+      "alternative_write": true,
+      "native_strong": true,
+      "alternative_strong": true
+    }
+  }
+}

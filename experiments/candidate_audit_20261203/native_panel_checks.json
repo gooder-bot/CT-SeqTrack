@@ -1,0 +1,93 @@
+{
+  "e58_native": {
+    "rows": 6424,
+    "predictions": 6304,
+    "sha256": "f1ee88801493e48e1bb0552fb361e18586241db9eb05e221bb3144c7eb6d9be7",
+    "lower_rejected": 0.49867796897888184,
+    "upper_admitted": 0.5065566897392273,
+    "prediction_frames": 6304,
+    "initialization_frames": 120,
+    "success": 72.78019934779573,
+    "precision": 86.21575323572547,
+    "loop_wall_s": 133.95300138590392,
+    "fetch_forward_commit_s": 117.9636223919224
+  },
+  "e59_native": {
+    "rows": 6424,
+    "predictions": 6304,
+    "sha256": "8de38bc826403d39e930576b672b331e65b2e72938f061f40e41257f1f35b8c4",
+    "lower_rejected": 0.47426673769950867,
+    "upper_admitted": 0.5010876655578613,
+    "prediction_frames": 6304,
+    "initialization_frames": 120,
+    "success": 71.57145089801554,
+    "precision": 84.61861749528182,
+    "loop_wall_s": 126.73000795196276,
+    "fetch_forward_commit_s": 111.8189408259932
+  },
+  "e60_native": {
+    "rows": 6424,
+    "predictions": 6304,
+    "sha256": "1ee227244a25175b4ebf0e7414d1570f0e42625bf5ae238247d9f58ab0535bac",
+    "lower_rejected": 0.4888662099838257,
+    "upper_admitted": 0.5031945109367371,
+    "prediction_frames": 6304,
+    "initialization_frames": 120,
+    "success": 70.89508107911499,
+    "precision": 83.68734415625785,
+    "loop_wall_s": 131.68013899808284,
+    "fetch_forward_commit_s": 116.81839016149752
+  },
+  "p58_fg70": {
+    "rows": 825,
+    "predictions": 817,
+    "sha256": "b369a469cda94351a81a92984353e46b29cfaa4df2363a7203751c5d5d08e657",
+    "lower_rejected": 0.46348077058792114,
+    "upper_admitted": 0.5414106249809265,
+    "prediction_frames": 817,
+    "initialization_frames": 8,
+    "success": 59.91818203980272,
+    "precision": 72.52727253283516,
+    "loop_wall_s": 51.550133869983256,
+    "fetch_forward_commit_s": 48.66194700577762
+  },
+  "p58_n2": {
+    "rows": 825,
+    "predictions": 817,
+    "sha256": "3d33f13591bb92b83d80aa52b6b88945ce8cb046be28f4a05ce35942ccd1d456",
+    "lower_rejected": 0.4742966592311859,
+    "upper_admitted": 0.5414106249809265,
+    "prediction_frames": 817,
+    "initialization_frames": 8,
+    "success": 59.64545478287971,
+    "precision": 72.52727252831964,
+    "loop_wall_s": 48.36690109898336,
+    "fetch_forward_commit_s": 45.544541021459736
+  },
+  "p58_native": {
+    "rows": 825,
+    "predictions": 817,
+    "sha256": "9be9d676184c5cf1605150b2a90ab4d3867e8374920d605d1b0ceb2d062c2246",
+    "lower_rejected": 0.4742966592311859,
+    "upper_admitted": 0.5414106249809265,
+    "prediction_frames": 817,
+    "initialization_frames": 8,
+    "success": 59.64545478287971,
+    "precision": 72.52727252831964,
+    "loop_wall_s": 57.151024297927506,
+    "fetch_forward_commit_s": 54.53929978737142
+  },
+  "p58_t60": {
+    "rows": 825,
+    "predictions": 817,
+    "sha256": "00d321db11a809f48ec3f95592c6d17d50f5a77aaaa92dcff339a6ea239d7d46",
+    "lower_rejected": 0.589905858039856,
+    "upper_admitted": 0.6393612623214722,
+    "prediction_frames": 817,
+    "initialization_frames": 8,
+    "success": 60.91818204747908,
+    "precision": 73.71818162613746,
+    "loop_wall_s": 51.45153025700711,
+    "fetch_forward_commit_s": 48.553205078002065
+  }
+}

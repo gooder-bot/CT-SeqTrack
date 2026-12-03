@@ -1,0 +1,8 @@
+{
+  "prediction_frames": 6304,
+  "initialization_frames": 120,
+  "success": 70.60009353390545,
+  "precision": 83.27716358607938,
+  "loop_wall_s": 125.47054183797445,
+  "fetch_forward_commit_s": 110.50653900241014
+}

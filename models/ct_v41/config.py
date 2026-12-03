@@ -83,6 +83,7 @@ DEFAULTS = dict(SHARED_DEFAULTS, **V35_DEFAULTS,
     v41_search_main_quota=768, v41_search_backup_quota=256, v41_search_max_age=1.5,
     v41_m_weight=.05, v41_m_horizons=[2, 4], v41_m_horizon_weights=[1., .5],
     v41_attention_backend='fa2_varlen', v41_attention_precision='qkv_bf16_only',
+    v41_adam_foreach=True, v41_eval_fa2_restore=True,
     v41_memory_logging=False,
     v41_recovery_weight=.1, v41_aux_fraction=.25, v41_aux_loss_weight=.25,
     v41_train_preload_offset=10., v41_kitti_geometry='open3dsot_velodyne_v1',
@@ -246,6 +247,9 @@ def normalize_config(config=None):
         raise ValueError('v41_support_center must be bool and requires the four-slot local vote recipe')
     if type(cfg.v41_foreground_containment) is not bool:
         raise ValueError('v41_foreground_containment must be bool')
+    for key in ('v41_adam_foreach', 'v41_eval_fa2_restore'):
+        if type(cfg[key]) is not bool:
+            raise ValueError(f'{key} must be bool')
     if type(cfg.v41_k0_odometry) is not bool or (cfg.v41_k0_odometry and not cfg.v41_local_vote):
         raise ValueError('v41_k0_odometry must be bool and requires the four-slot KITTI local vote recipe')
     if cfg.v41_oxts_path is not None:
@@ -472,6 +476,7 @@ def config_identity(config):
         'console_mode', 'progress_refresh_seconds', 'plain_log_interval_seconds',
         'log_every_n_steps', 'diagnostics_level', 'full_diagnostic_epochs', 'tensorboard',
         'v41_diagnostics', 'v35_train_diagnostics', 'v41_memory_logging',
+        'v41_adam_foreach', 'v41_eval_fa2_restore',
         'eval_split', 'checkpoint_every_n_epochs', 'report_checkpoint', 'report_last_k', 'v41_joint_latency'}
     payload = {key: value for key, value in cfg.items() if key not in excluded}
     # 离线清单按内容在启动、训练恢复时比对；独立评估不读训练集清单。

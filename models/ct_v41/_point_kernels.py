@@ -11,9 +11,10 @@ from triton.compiler import CompilationError, OutOfResources
 _unavailable = set()
 
 
-def try_launch(device, fn, *args):
+def try_launch(device, fn, *args, component='B0'):
     """工具链不可用时回退。内存不足、参数错误及 CUDA 执行错误仍向上传递。"""
-    if device in _unavailable:
+    key = (device, component)
+    if key in _unavailable:
         return False, None
     try:
         return True, fn(*args)
@@ -23,8 +24,8 @@ def try_launch(device, fn, *args):
         if not str(exc).startswith(('Cannot find ptxas', 'Failed to find C compiler')):
             raise
         reason = str(exc)
-    _unavailable.add(device)
-    warnings.warn(f'V41 B0 on {device} is using native PyTorch: {reason}', RuntimeWarning)
+    _unavailable.add(key)
+    warnings.warn(f'V41 {component} on {device} is using native PyTorch: {reason}', RuntimeWarning)
     return False, None
 
 
@@ -39,14 +40,20 @@ def _restore_unique(src, indices, dst, total, C: tl.constexpr, R0: tl.constexpr,
     tl.store(dst + slot * C + ch, val, mask=keep)
 
 
+def restore_rows(rows, indices, slots, fill, dtype):
+    """回填到新张量，Triton 在写目标槽位时转换到目标 dtype。"""
+    channels = rows.shape[1]
+    result = rows.new_full((slots, channels), fill, dtype=dtype)
+    with torch.cuda.device(rows.device):
+        _restore_unique[(triton.cdiv(rows.numel(), 256),)](
+            rows, indices, result, rows.numel(), channels, *rows.stride(), 256)
+    return result
+
+
 class UniqueRestore(torch.autograd.Function):
     @staticmethod
     def forward(ctx, rows, indices, slots, fill):
-        channels = rows.shape[1]
-        result = rows.new_full((slots, channels), fill)
-        with torch.cuda.device(rows.device):
-            _restore_unique[(triton.cdiv(rows.numel(), 256),)](
-                rows, indices, result, rows.numel(), channels, *rows.stride(), 256)
+        result = restore_rows(rows, indices, slots, fill, rows.dtype)
         ctx.save_for_backward(indices)
         return result
 

@@ -1,0 +1,35 @@
+{
+  "e58_native": {
+    "events": 107,
+    "olds_only_own_any": 2,
+    "olds_only_sampled_any": 63,
+    "main_budget_reduced": 7,
+    "own_increases": 2,
+    "own_decreases": 2,
+    "neighbor_increases": 2,
+    "zero_to_some_own": 0,
+    "some_to_zero_own": 0
+  },
+  "e59_native": {
+    "events": 74,
+    "olds_only_own_any": 1,
+    "olds_only_sampled_any": 49,
+    "main_budget_reduced": 0,
+    "own_increases": 1,
+    "own_decreases": 0,
+    "neighbor_increases": 4,
+    "zero_to_some_own": 0,
+    "some_to_zero_own": 0
+  },
+  "e60_native": {
+    "events": 60,
+    "olds_only_own_any": 0,
+    "olds_only_sampled_any": 38,
+    "main_budget_reduced": 3,
+    "own_increases": 0,
+    "own_decreases": 1,
+    "neighbor_increases": 4,
+    "zero_to_some_own": 0,
+    "some_to_zero_own": 0
+  }
+}
