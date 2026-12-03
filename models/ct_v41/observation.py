@@ -2,7 +2,7 @@
 
 三种 PointNet 保留 SeqTrack 的层宽与布局，
 只计算有效测量，不依赖 PointNet++ CUDA 扩展。
-前景概率仅作为 detached 聚合权重；XYZ 从不乘概率。公开框还原世界轴。
+原始前景概率在汇聚处 detach；可选残差头只调整当前帧的 Mini 权重。XYZ 从不乘概率。
 """
 from __future__ import annotations
 
@@ -157,7 +157,8 @@ class SegPointNet(nn.Module):
         self.fc = nn.Conv1d(128, 11, 1)
 
     def forward(self, value: Tensor, valid: Tensor, *, valid_count=None, feature_bf16=False,
-                layout=None, packed_input=None):
+                layout=None, packed_input=None, current_slots=0):
+        """可选第三个返回值为末帧有效点的分类前特征，顺序与去重掩码相同。"""
         factorized = execution_lab_enabled('factorized_projection')
         if factorized and feature_bf16:
             raise ValueError('factorized_projection is FP32 engineering only; BF16 is not supported')
@@ -169,8 +170,13 @@ class SegPointNet(nn.Module):
             pooled = layout.max_per_group(high)
             fused = torch.cat((low, pooled.index_select(0, layout.group_indices)), dim=1)
             output, _ = point_blocks(self.seq_per_point2, fused)
-            return (layout.restore(project_rows(self.fc, output)).transpose(1, 2),
-                    layout.restore(low).transpose(1, 2))
+            result = (layout.restore(project_rows(self.fc, output)).transpose(1, 2),
+                      layout.restore(low).transpose(1, 2))
+            if current_slots:
+                # 压紧行按原始槽排序；只取当扫的真实行，不展开四帧的 128 维表征。
+                current = layout.slot_indices >= layout.slots - current_slots
+                return (*result, output.detach()[current])
+            return result
         for index, layer in enumerate(self.seq_per_point):
             value, _ = masked_sequence(layer, value, valid, valid_count=valid_count,
                                        feature_bf16=feature_bf16, input_is_masked=index > 0)
@@ -189,8 +195,29 @@ class SegPointNet(nn.Module):
                                        feature_bf16=feature_bf16, input_is_masked=index > 0)
         if feature_bf16:
             with torch.autocast(device_type=value.device.type, enabled=False):
-                return mask_values(self.fc(value.float()), valid), point_features.float()
-        return mask_values(self.fc(value), valid), point_features
+                result = mask_values(self.fc(value.float()), valid), point_features.float()
+        else:
+            result = mask_values(self.fc(value), valid), point_features
+        if current_slots:
+            current = value.detach()[:, :, -current_slots:].transpose(1, 2)
+            return (*result, current[valid[:, -current_slots:]])
+        return result
+
+
+class MiniSoftWeightHead(nn.Module):
+    """用 Seg 分类前的当前点表征单独调整 Mini 的汇聚权重。"""
+
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(129, 32), nn.ReLU(), nn.Linear(32, 1))
+        nn.init.zeros_(self.net[-1].weight)
+        nn.init.zeros_(self.net[-1].bias)
+
+    def forward(self, features: Tensor, probability: Tensor) -> Tensor:
+        p = probability.detach()
+        inputs = torch.cat((features.detach().to(p), p[:, None]), dim=-1)
+        residual = self.net(inputs).squeeze(-1).tanh()
+        return p + p * (1. - p) * residual
 
 
 class MiniPointNet(nn.Module):
@@ -204,19 +231,26 @@ class MiniPointNet(nn.Module):
         self.hidden = nn.ModuleList((_linear_block(512, 512), _linear_block(512, 256)))
 
     def forward(self, value: Tensor, valid: Tensor, foreground: Tensor, *, valid_count=None,
-                row_count=None, feature_bf16=False, layout=None):
+                row_count=None, feature_bf16=False, layout=None, current_weights=None):
+        weights = foreground.detach()
+        if current_weights is not None:
+            current_slots = weights.shape[1] // 4
+            if weights.shape[1] != 4 * current_slots or current_weights.shape != (weights.shape[0], current_slots):
+                raise ValueError('Mini current weights must cover only the last of four equally sized frames')
+            # 仅最后一帧的新权重接收定位梯度，前三帧保留原始 Seg 概率。
+            weights = torch.cat((weights[:, :3 * current_slots], current_weights), dim=1)
         if _use_packed_points(value, valid, valid_count, feature_bf16):
             if layout is None:
                 layout = PointSlotLayout(valid)
             features, _ = point_blocks(self.per_point, layout.pack(value))
-            weights = foreground.detach()[layout.group_indices, layout.slot_indices, None]
-            value = layout.max_per_group(features * weights)
+            row_weights = weights[layout.group_indices, layout.slot_indices, None]
+            value = layout.max_per_group(features * row_weights)
             row_valid = layout.present
         else:
             for index, layer in enumerate(self.per_point):
                 value, _ = masked_sequence(layer, value, valid, valid_count=valid_count,
                                            feature_bf16=feature_bf16, input_is_masked=index > 0)
-            value = value * foreground.detach()[:, None]
+            value = value * weights[:, None]
             value, row_valid = masked_max_pool(value, valid)
             value = value.squeeze(-1)
             row_valid = row_valid.squeeze(-1)
@@ -290,7 +324,8 @@ class B0Observation(nn.Module):
     """一次 B0 前向产生粗定位和两条后续分支需要的真实点特征。"""
 
     def __init__(self, token_count: int = 128, *, query_context: bool = False,
-                 coarse_condition: bool = False, time_scale: float = .5):
+                 coarse_condition: bool = False, time_scale: float = .5,
+                 mini_soft_weight: bool = False):
         super().__init__()
         self.execution_profile = 'legacy'
         self.query_context = bool(query_context)
@@ -318,6 +353,10 @@ class B0Observation(nn.Module):
                 nn.init.zeros_(self.coarse_history_condition[0].bias)
                 nn.init.zeros_(self.coarse_history_condition[-1].weight)
                 nn.init.zeros_(self.coarse_history_condition[-1].bias)
+        self.mini_soft_weight_head = None
+        if mini_soft_weight:
+            with torch.random.fork_rng(devices=[]):
+                self.mini_soft_weight_head = MiniSoftWeightHead()
 
     @staticmethod
     def measurement_mask(batch: Mapping[str, Tensor]) -> Tensor:
@@ -426,17 +465,25 @@ class B0Observation(nn.Module):
                 # 求输入梯度时保留两个原始 gather 节点及其累加顺序。
                 if not flat_input.requires_grad:
                     packed_input = endpoint_layout.pack(flat_input)
-        segmentation, features = self.seg_pointnet(flat_input, flat_valid,
-            valid_count=point_count, feature_bf16=feature_bf16, layout=endpoint_layout, packed_input=packed_input)
+        seg_output = self.seg_pointnet(flat_input, flat_valid,
+            valid_count=point_count, feature_bf16=feature_bf16, layout=endpoint_layout, packed_input=packed_input,
+            current_slots=count if self.mini_soft_weight_head is not None else 0)
+        segmentation, features = seg_output[:2]
         logits = segmentation[:, :2].transpose(1, 2).reshape(batch_size, frames, count, 2)
         bc = segmentation[:, 2:].transpose(1, 2).reshape(batch_size, frames, count, 9)
         foreground = logits.softmax(-1)[..., 1] * valid.to(points.dtype)
+        current_weights = None
+        if self.mini_soft_weight_head is not None:
+            current_valid_mask = valid[:, -1]
+            p = foreground[:, -1].detach()
+            adjusted = self.mini_soft_weight_head(seg_output[2], p[current_valid_mask])
+            current_weights = p.masked_scatter(current_valid_mask, adjusted)
         mini_input = torch.cat((clean[..., :4], bc), dim=-1)
         pooled = self.mini_pointnet(
             mini_input.reshape(batch_size, frames * count, 13).transpose(1, 2),
             flat_valid, foreground.reshape(batch_size, frames * count),
             valid_count=point_count, row_count=row_count, feature_bf16=feature_bf16,
-            layout=endpoint_layout)
+            layout=endpoint_layout, current_weights=current_weights)
         per_frame_count = frame_counts.to(points.dtype)
         current_count = per_frame_count[:, -1]
         current_valid = current_count > 0

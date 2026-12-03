@@ -131,7 +131,8 @@ class JointTracker(nn.Module):
             raise ValueError('v41 M/B3 requires B1')
         # 与强 v37 B1 完全同序实例化；新 B3 不消耗公共初始化随机数。
         self.observation = B0Observation(token_count=128, query_context=True,
-            coarse_condition=True, time_scale=self.config.time_scale)
+            coarse_condition=True, time_scale=self.config.time_scale,
+            mini_soft_weight=self.config.v41_mini_soft_weight)
         self.decoder = SharedHypothesisDecoder(prior_dim=128, dropout=.2, query_context=True,
             time_scale=self.config.time_scale, initial_context=True, local_observation=True)
         # B0 先完成相同 decoder 初始化再移除 adapter，公共有效参数抽样不偏移。

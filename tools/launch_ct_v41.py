@@ -21,7 +21,7 @@ CT_OVERRIDE_KEYS = (
     'progress_refresh_seconds', 'plain_log_interval_seconds', 'log_every_n_steps',
     'diagnostics_level', 'full_diagnostic_epochs', 'tensorboard',
     'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry', 'v41_oxts_path',
-    'v41_adam_foreach', 'v41_eval_fa2_restore',
+    'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight',
     'eval_split', 'checkpoint_every_n_epochs',
     'report_checkpoint', 'report_last_k')
 
@@ -143,7 +143,7 @@ def parse_args(argv=None):
     parser.add_argument('--eval_split', choices=('dev', 'test'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
     for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry',
-                'v41_adam_foreach', 'v41_eval_fa2_restore'):
+                'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--ct-root', default='/home/lishengjie/study/lcyu/CT-SeqTrack')
     parser.add_argument('--seqtrack-root', default='/home/lishengjie/study/lcyu/seqtrack')

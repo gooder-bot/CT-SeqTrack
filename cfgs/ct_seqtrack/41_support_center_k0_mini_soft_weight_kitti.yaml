@@ -1,0 +1,5 @@
+_base_: 41_support_center_k0_odometry_kitti.yaml
+experiment_name: ct41_support_center_k0_mini_soft_weight_kitti_car_scratch_seed42
+tag: v41_support_center_k0_mini_soft_weight
+# 只给 Mini 的当扫最大汇聚使用有界修正；末层从零起步，由原生定位损失训练。
+v41_mini_soft_weight: true

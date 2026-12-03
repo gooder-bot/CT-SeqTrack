@@ -49,7 +49,7 @@ def parse_config(argv=None):
     parser.add_argument('--eval_split', choices=('test', 'dev'))
     parser.add_argument('--report_checkpoint', choices=('best_precision', 'last'))
     for key in ('tensorboard', 'v41_memory_logging', 'v41_foreground_containment', 'v41_k0_odometry',
-                'v41_adam_foreach', 'v41_eval_fa2_restore'):
+                'v41_adam_foreach', 'v41_eval_fa2_restore', 'v41_mini_soft_weight'):
         parser.add_argument('--' + key, action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument('--devices', type=int, help='single physical GPU ID; trainer_devices remains 1')
     parser.add_argument('--accelerator', choices=('auto', 'cpu', 'gpu'))
@@ -206,23 +206,28 @@ def initialization_identity(tracker):
                                     separators=(',', ':')).encode())
             value.update(tensor.numpy().tobytes())
         return value.hexdigest()
+    mini_head = [(name, value) for name, value in state.items()
+                 if name.startswith('observation.mini_soft_weight_head.')]
     common = [(name, value) for name, value in state.items()
-        if name.startswith(('observation.', 'decoder.')) and not name.startswith('decoder.prior_adapter.')]
+        if name.startswith(('observation.', 'decoder.'))
+        and not name.startswith(('decoder.prior_adapter.', 'observation.mini_soft_weight_head.'))]
     prior = [(name, value) for name, value in state.items() if name.startswith('prior.')]
     adapter = [(name, value) for name, value in state.items() if name.startswith('decoder.prior_adapter.')]
     mtp = [(name, value) for name, value in state.items() if name.startswith('multistep.')]
     recovery = [(name, value) for name, value in state.items() if name.startswith('recovery_head.')]
     if not common:
         raise ValueError('v41 common initialization group is empty')
-    base = [(name, value) for name, value in state.items()
-            if name.startswith(('observation.', 'decoder.', 'prior.'))]
-    return dict(common_parameter_hash=digest(common),
+    base = common + adapter + prior
+    hashes = dict(common_parameter_hash=digest(common),
                 prior_parameter_hash=digest(prior) if prior else None,
                 prior_adapter_parameter_hash=digest(adapter) if adapter else None,
                 mtp_parameter_hash=digest(mtp) if mtp else None,
                 recovery_parameter_hash=digest(recovery) if recovery else None,
                 base_initial_parameter_hash=digest(base),
                 initial_parameter_hash=digest(state.items()))
+    if mini_head:
+        hashes['mini_soft_weight_parameter_hash'] = digest(mini_head)
+    return hashes
 
 
 def run(config, *, loaders=None, command_line=None):
@@ -344,6 +349,8 @@ def _run(config, *, loaders=None, command_line=None):
         manifest['local_prefix_sha256'] = prefix_hash
     if config.v41_support_center:
         manifest['actual_recipe']['v41_support_center'] = True
+    if config.v41_mini_soft_weight:
+        manifest['actual_recipe']['v41_mini_soft_weight'] = True
     if config.v41_foreground_containment:
         manifest['actual_recipe']['v41_foreground_containment'] = True
     if config.v41_k0_odometry:
